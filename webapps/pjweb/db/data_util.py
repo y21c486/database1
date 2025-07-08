@@ -1,0 +1,319 @@
+import pymysql
+
+
+def select_health():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="localhost", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from health_rank order by health_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+
+def select_pedia():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="localhost", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from pedia order by pedia_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+
+def select_obstet():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="localhost", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from obstet order by obstet_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+
+def select_center():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="localhost", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from center order by center_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+
+def select_mental():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="localhost", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from mental order by mental_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+
+def select_doctor():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="localhost", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from doctor order by doctor_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+
+def select_unmet():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="localhost", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from unmet order by unmet_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+
+
+
+
+
+
+
+def select_infra():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="localhost", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from infra order by infra_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+
+def select_library():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="localhost", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from library order by lib_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+
+def select_space():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="localhost", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from space order by space_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+
+def select_sports():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="localhost", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from sports order by sports_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+
+def select_culture_rank():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="localhost", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from culture_rank order by culture_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
