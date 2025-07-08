@@ -1,0 +1,296 @@
+{% extends 'base.html' %}
+
+{% block title_block %}
+<title>Health Data Table</title>
+{% endblock %}
+
+{% block content %}
+<style>
+.nav-tabs {
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav-tabs .nav-item {
+  margin-right: 4px;
+  white-space: nowrap;
+}
+
+.nav-tabs .nav-link {
+  padding: 8px 12px;
+  font-size: 16px;
+}
+</style>
+<div class="row">
+    <div class="col-xl-12">
+        <h3 class="text-muted">안전</h3>
+        <div class="nav-align-top mb-4">
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item">
+                    <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab"
+                        data-bs-target="#navs-top-safety" aria-controls="navs-top-safety" aria-selected="true">
+                        안전 전체
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+                        data-bs-target="#navs-top-kid" aria-controls="navs-top-kid" aria-selected="false">
+                        낮은어린이교통사고
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+                        data-bs-target="#navs-top-crash" aria-controls="navs-top-crash" aria-selected="false">
+                        낮은교통사고
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+                        data-bs-target="#navs-top-crime" aria-controls="navs-top-crime" aria-selected="false">
+                        낮은범죄율
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+                        data-bs-target="#navs-top-police" aria-controls="navs-top-police" aria-selected="false">
+                        지구대파출소수
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+                        data-bs-target="#navs-top-cctv" aria-controls="navs-top-cctv" aria-selected="false">
+                        CCTV수
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+                        data-bs-target="#navs-top-fire" aria-controls="navs-top-fire" aria-selected="false">
+                        낮은화재발생
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+                        data-bs-target="#navs-top-level" aria-controls="navs-top-level" aria-selected="false">
+                        지역안전등급
+                    </button>
+                </li>
+                
+            </ul>
+
+            <div class="tab-content">
+
+                <div class="tab-pane fade show active" id="navs-top-safety" role="tabpanel">
+                    
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="table-light">
+                                <tr>
+                                    {% for cname in dfs[0].columns %}
+                                    <th style="font-size: 14px; font-weight: 500; color: black; background-color: #d6e6f8;{% if loop.index0 == 0 %}min-width: 120px; {% endif %}">
+                                    {{ cname }}
+                                    </th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody class="table-border-bottom-0">
+                                {% for row in dfs[0].values %}
+                                <tr>
+                                    {% for col in row %}
+                                    <td style="{% if loop.index0 == 0 %}min-width: 50px; background-color: #FFF0F5;{% endif %}">{{col}}</td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            
+
+            
+                <div class="tab-pane fade" id="navs-top-kid" role="tabpanel">
+                    
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="table-light">
+                                <tr>
+                                    {% for cname in dfs[1].columns %}
+                                    <th>{{ cname }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody class="table-border-bottom-0">
+                                {% for row in dfs[1].values %}
+                                <tr>
+                                    {% for col in row %}
+                                    <td>{{col}}</td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+                <div class="tab-pane fade" id="navs-top-crash" role="tabpanel">
+                    
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="table-light">
+                                <tr>
+                                    {% for cname in dfs[2].columns %}
+                                    <th>{{ cname }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody class="table-border-bottom-0">
+                                {% for row in dfs[2].values %}
+                                <tr>
+                                    {% for col in row %}
+                                    <td>{{col}}</td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+                <div class="tab-pane fade" id="navs-top-crime" role="tabpanel">
+                    
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="table-light">
+                                <tr>
+                                    {% for cname in dfs[3].columns %}
+                                    <th>{{ cname }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody class="table-border-bottom-0">
+                                {% for row in dfs[3].values %}
+                                <tr>
+                                    {% for col in row %}
+                                    <td>{{col}}</td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+                <div class="tab-pane fade" id="navs-top-police" role="tabpanel">
+                    
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="table-light">
+                                <tr>
+                                    {% for cname in dfs[4].columns %}
+                                    <th>{{ cname }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody class="table-border-bottom-0">
+                                {% for row in dfs[4].values %}
+                                <tr>
+                                    {% for col in row %}
+                                    <td>{{col}}</td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+
+                <div class="tab-pane fade" id="navs-top-cctv" role="tabpanel">
+                    
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="table-light">
+                                <tr>
+                                    {% for cname in dfs[5].columns %}
+                                    <th>{{ cname }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody class="table-border-bottom-0">
+                                {% for row in dfs[5].values %}
+                                <tr>
+                                    {% for col in row %}
+                                    <td>{{col}}</td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+
+                <div class="tab-pane fade" id="navs-top-fire" role="tabpanel">
+                    
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="table-light">
+                                <tr>
+                                    {% for cname in dfs[6].columns %}
+                                    <th>{{ cname }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody class="table-border-bottom-0">
+                                {% for row in dfs[6].values %}
+                                <tr>
+                                    {% for col in row %}
+                                    <td>{{col}}</td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="navs-top-level" role="tabpanel">
+                    
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="table-light">
+                                <tr>
+                                    {% for cname in dfs[6].columns %}
+                                    <th>{{ cname }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody class="table-border-bottom-0">
+                                {% for row in dfs[6].values %}
+                                <tr>
+                                    {% for col in row %}
+                                    <td>{{col}}</td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+{% endblock %}

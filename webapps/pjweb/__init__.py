@@ -1,6 +1,6 @@
 from flask import Flask, render_template
 
-from .views import data_view_sh, main_view
+from .views import data_view_sh, main_view, data_view_leo
 
 def create_app():
 
@@ -8,5 +8,5 @@ def create_app():
     
     app.register_blueprint(main_view.main_bp)
     app.register_blueprint(data_view_sh.data_bp)
-    
+    app.register_blueprint(data_view_leo.data_leo_bp)
     return app
