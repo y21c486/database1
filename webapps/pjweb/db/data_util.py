@@ -6,7 +6,7 @@ def select_health():
     cursor = None
     conn = None
     try:
-        conn = pymysql.connect(host="localhost", 
+        conn = pymysql.connect(host="192.168.0.158", 
                                database='database1', 
                                user='project1', 
                                password='project1')
@@ -32,7 +32,7 @@ def select_pedia():
     cursor = None
     conn = None
     try:
-        conn = pymysql.connect(host="localhost", 
+        conn = pymysql.connect(host="192.168.0.158", 
                                database='database1', 
                                user='project1', 
                                password='project1')
@@ -58,7 +58,7 @@ def select_obstet():
     cursor = None
     conn = None
     try:
-        conn = pymysql.connect(host="localhost", 
+        conn = pymysql.connect(host="192.168.0.158", 
                                database='database1', 
                                user='project1', 
                                password='project1')
@@ -84,7 +84,7 @@ def select_center():
     cursor = None
     conn = None
     try:
-        conn = pymysql.connect(host="localhost", 
+        conn = pymysql.connect(host="192.168.0.158", 
                                database='database1', 
                                user='project1', 
                                password='project1')
@@ -110,7 +110,7 @@ def select_mental():
     cursor = None
     conn = None
     try:
-        conn = pymysql.connect(host="localhost", 
+        conn = pymysql.connect(host="192.168.0.158", 
                                database='database1', 
                                user='project1', 
                                password='project1')
@@ -136,7 +136,7 @@ def select_doctor():
     cursor = None
     conn = None
     try:
-        conn = pymysql.connect(host="localhost", 
+        conn = pymysql.connect(host="192.168.0.158", 
                                database='database1', 
                                user='project1', 
                                password='project1')
@@ -162,7 +162,7 @@ def select_unmet():
     cursor = None
     conn = None
     try:
-        conn = pymysql.connect(host="localhost", 
+        conn = pymysql.connect(host="192.168.0.158", 
                                database='database1', 
                                user='project1', 
                                password='project1')
@@ -194,7 +194,7 @@ def select_infra():
     cursor = None
     conn = None
     try:
-        conn = pymysql.connect(host="localhost", 
+        conn = pymysql.connect(host="192.168.0.158", 
                                database='database1', 
                                user='project1', 
                                password='project1')
@@ -220,7 +220,7 @@ def select_library():
     cursor = None
     conn = None
     try:
-        conn = pymysql.connect(host="localhost", 
+        conn = pymysql.connect(host="192.168.0.158", 
                                database='database1', 
                                user='project1', 
                                password='project1')
@@ -246,7 +246,7 @@ def select_space():
     cursor = None
     conn = None
     try:
-        conn = pymysql.connect(host="localhost", 
+        conn = pymysql.connect(host="192.168.0.158", 
                                database='database1', 
                                user='project1', 
                                password='project1')
@@ -272,7 +272,7 @@ def select_sports():
     cursor = None
     conn = None
     try:
-        conn = pymysql.connect(host="localhost", 
+        conn = pymysql.connect(host="192.168.0.158", 
                                database='database1', 
                                user='project1', 
                                password='project1')
@@ -298,7 +298,7 @@ def select_culture_rank():
     cursor = None
     conn = None
     try:
-        conn = pymysql.connect(host="localhost", 
+        conn = pymysql.connect(host="192.168.0.158", 
                                database='database1', 
                                user='project1', 
                                password='project1')
