@@ -13,10 +13,10 @@
     <div class="card">
       <div class="d-flex align-items-end row">
         <div class="col-sm-12">
-          <div class="card-body">
-              <img src="{{ url_for('static', filename='assets/img/elements/t2.png') }}" alt="육아 자치구 이미지" style="width: 100%; max-width: 1000px; height: auto;">
+          <div class="card-body" style="text-align: center;">
+              <img src="{{ url_for('static', filename='assets/img/elements/t2.png') }}" alt="육아 자치구 이미지" style="width: 100%; max-width: 1000px; height: 250px;">
             </div>
-            <br>
+           
             <h5 class="card-title" style="color: #e60073;">🎉 육아하기 좋은 자치구 🎉</h5>
             <p class="mb-4">
               <span class="fw-bold">{{map_html|safe}}</span>
@@ -29,17 +29,32 @@
       </div>
     </div>
   </div>
-
-
-
+<div class="col-12">
+  <div class="card h-auto">
+    <div class="card-body">
+      <div class="d-flex align-items-center flex-wrap gap-2">
+        <h5 class="mb-0 me-3">Category</h5>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-outline-primary" onclick="location.href='{{ url_for('data.health_from_db') }}'">Health</button>
+          <button type="button" class="btn btn-outline-secondary" onclick="location.href='{{ url_for('data.culture_from_db') }}'">Culture</button>
+          <button type="button" class="btn btn-outline-success">Traffic</button>
+          <button type="button" class="btn btn-outline-danger">Life</button>
+          <button type="button" class="btn btn-outline-warning">Education</button>
+          <button type="button" class="btn btn-outline-info">Safety</button>
+          <button type="button" class="btn btn-outline-dark">Dark</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<br><br>
   <div class="container">
     <div class="row align-items-stretch">
-      <div class="col-md-6 col-12">
+      <div class="col-md-8 col-12 mx-auto">
         <div class="card h-100">
           <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="card-title mb-0">TOP3 자치구</h5>
             <div class="dropdown">
-
             </div>
           </div>
           <div class="card-body">
@@ -47,30 +62,12 @@
           </div>
         </div>
       </div>
-    
+<br><br>
  
 
 
 
 
-      <div class="col-md-6 col-6">
-        <div class="card h-auto" style="height: 200px;">
-          <h5 class="card-header">Category</h5>
-          <div class="card-body">
-            <div class="demo-inline-spacing">
-              <button type="button" class="btn btn-outline-primary" onclick="location.href='{{ url_for('data.health_from_db') }}'">Health</button>
-              <button type="button" class="btn btn-outline-secondary" onclick="location.href='{{ url_for('data.culture_from_db') }}'">Culture</button>
-              <button type="button" class="btn btn-outline-success">Traffic</button>
-              <button type="button" class="btn btn-outline-danger">Life</button>
-              <button type="button" class="btn btn-outline-warning">Education</button>
-              <button type="button" class="btn btn-outline-info">Safety</button>
-              <button type="button" class="btn btn-outline-dark">Dark</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- / Content -->
   {% endblock %}
@@ -119,8 +116,15 @@
           tickAmount : 5
     },
     xaxis: {
-      categories: {{ total_col|tojson }}
+      categories: {{ total_col|tojson }},
+  labels: {
+    style: {
+      colors: '#000000',     // 검정색
+      fontSize: '16px',      // 글자 크기
+      fontWeight: 700        // bold 굵기
     }
+  }
+}
         };
 
     var chart = new ApexCharts(document.querySelector("#chart"), options);
