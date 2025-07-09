@@ -39,8 +39,14 @@ def education_from_db():
     col5 = df_Daycare_center_density5.columns
     df5 = df_Daycare_center_density5.values.tolist()
 
+    rows6 = data_util.select_academies()
+    df_academies_density6 = pd.DataFrame(rows6, columns=['자치구', '학원수', '순위', '정규화_학원수'])
+    col6 = df_academies_density6.columns
+    df6 = df_academies_density6.values.tolist()
 
-    return render_template('data/education.html', col=[col1,col2,col3,col4,col5], df=[df1,df2,df3,df4,df5])
+
+
+    return render_template('data/education.html', col=[col1,col2,col3,col4,col5,col6], df=[df1,df2,df3,df4,df5,df6])
 
 
 
