@@ -14,7 +14,51 @@ data_leo_bp = Blueprint('data_leo', __name__, url_prefix='/data')
 
 @data_leo_bp.route('/safety_graph', methods=['GET'])
 def safety_graph():
-    return redirect(url_for('main.index'))
+    bp_path = data_leo_bp.root_path
+    root_path = Path(bp_path).parent
+    file_path = os.path.join(root_path, 'templates/data_files', 'safety_normal.csv')
+    safety_chart_df = pd.read_csv(file_path)
+
+    safety_gu = safety_chart_df['자치구'].tolist()
+    safety_mask = safety_chart_df['자치구'] == safety_gu
+    safety_data = (safety_chart_df[safety_mask]['전체합계'] * 10).tolist()
+
+    return render_template('data_files/safety_graph.html', safety_gu=safety_gu, safety_data=safety_data)    
+
+
+@data_leo_bp.route('/safety_chart', methods=['GET'])
+def safety_chart():
+
+    bp_path = data_leo_bp.root_path
+    root_path = Path(bp_path).parent
+    file_path = os.path.join(root_path, 'templates/data_files', 'safety_normal.csv')
+    safety_chart_df = pd.read_csv(file_path)
+
+    safety_gu = safety_chart_df['자치구'].tolist()
+    safety_col = safety_chart_df.columns[1:7].str.replace("정규화_","").tolist()
+    safety_dict_list = safety_chart_df.iloc[:, 0:7].to_dict(orient='records')
+
+    selected_gu = request.args.get('gu', '강남구')
+
+    safety_list = None
+    for row in safety_dict_list:
+        if row['자치구'] == selected_gu:
+            safety_list = row
+            break   
+
+    if safety_list:
+        data_values = [v * 100 for k, v in safety_list.items() if k != '자치구']
+    else:
+        data_values = []
+
+    return render_template(
+        'data_files/safety_chart.html',
+        safety_gu=safety_gu,
+        safety_col=safety_col,
+        data_values=data_values,
+        selected_gu=selected_gu
+    )
+
 
 @data_leo_bp.route('/safety_table', methods=['GET'])
 def safety_table():

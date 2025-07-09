@@ -11,14 +11,20 @@
         <div class="card-header d-flex justify-content-between align-items-center">
           <h5 class="card-title mb-0">문화 자치구</h5>
           <div class="dropdown">
-            <button class="btn btn-text-secondary rounded-pill text-body-secondary border-0 p-2 me-n1" type="button" id="heatChartDd1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              <i class="icon-base bx bx-dots-vertical-rounded"></i>
+            <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="guDropdownBtn" data-bs-toggle="dropdown" aria-expanded="false">
+              {{ selected_gu if selected_gu else "자치구 선택" }}
             </button>
-            <div class="dropdown-menu dropdown-menu-end" aria-labelledby="heatChartDd1" style="max-height: 200px; overflow-y: auto;">
-                {% for row in culture_gu %}
-                <a class="dropdown-item" href="{{ url_for('data.culture_chart', gu=row) }}">{{ row }}</a>
-                {% endfor %}
-            </div>
+
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="guDropdownBtn"
+            style="max-height: 200px; overflow-y: auto;">
+            {% for row in culture_gu %}
+            <li>
+              <a class="dropdown-item" href="{{ url_for('data.culture_chart', gu=row) }}">
+                {{ row }}
+              </a>
+            </li>
+            {% endfor %}
+            </ul>
           </div>
         </div>
         <div class="card-body">
@@ -38,19 +44,27 @@
           data: {{ data_values | tojson }},
         }],
           chart: {
-          height: 650,
+          height: 700,
           type: 'radar',
         },
-        title: {
+        colors: ['#808080'],
+        {# title: {
           text: {{ selected_gu | tojson }}
-        },
+        }, #}
         yaxis: {
           min: 0,
           max: 100,  
           tickAmount: 5
         },
         xaxis: {
-          categories: {{ culture_col | tojson }}
+          categories: {{ culture_col | tojson }},
+          labels: {
+                style: {
+                    colors: Array({{ culture_col | length }}).fill('#000000'), 
+                    fontSize: '16px',  
+                    fontWeight: 700    
+                }
+            }
         }
         };
 
