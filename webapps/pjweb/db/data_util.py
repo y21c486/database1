@@ -442,3 +442,28 @@ def select_Elementary_school_density():
             conn.close()
 
     return rows
+
+def select_Daycare_center_density():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="192.168.0.158", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from Daycare_center_density order by ranking"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
