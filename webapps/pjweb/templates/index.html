@@ -39,9 +39,9 @@
           <button type="button" class="btn btn-outline-secondary" onclick="location.href='{{ url_for('data.culture_bar_chart') }}'">Culture</button>
           <button type="button" class="btn btn-outline-success">Traffic</button>
           <button type="button" class="btn btn-outline-danger">Life</button>
-          <button type="button" class="btn btn-outline-warning">Education</button>
+          <button type="button" class="btn btn-outline-warning" onclick="location.href='{{ url_for('stzoo.education_from_db') }}'">Education</button>
           <button type="button" class="btn btn-outline-info" onclick="location.href='{{ url_for('data_leo.safety_graph') }}'">Safety</button>
-          <button type="button" class="btn btn-outline-dark">Total</button>
+          <button type="button" class="btn btn-outline-dark" onclick="location.href='{{ url_for('total.total_from_db') }}'">Total</button>
         </div>
       </div>
     </div>
