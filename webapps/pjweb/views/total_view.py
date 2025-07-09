@@ -17,7 +17,6 @@ def total_from_db():
     rows = data_util.select_total()
     df_total = pd.DataFrame(rows, columns=['자치구', '보건_순위', '문화_순위', '교통_순위', '생활_순위', '교육_순위', '안전_순위', '자치구_순위'])
     df = df_total.values.tolist()
-    print(df)
 
     return render_template('data/total.html', df=df, df_total=df_total)
 
