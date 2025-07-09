@@ -39,6 +39,7 @@ def education_from_db():
     col5 = df_Daycare_center_density5.columns
     df5 = df_Daycare_center_density5.values.tolist()
 
+
     return render_template('data/education.html', col=[col1,col2,col3,col4,col5], df=[df1,df2,df3,df4,df5])
 
 
