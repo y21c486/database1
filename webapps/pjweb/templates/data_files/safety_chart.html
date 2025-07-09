@@ -71,10 +71,12 @@
         xaxis: {
           categories: {{ safety_col | tojson }},
           labels: {
+            //그래프내 열이름 스타일 변경
             style: {
-              fontSize: '16px',
-              colors: Array(10).fill('#000000') //그래프의 열이름 크기 키우고 검정색으로 변경
-          }
+              colors: Array({{ safety_col | length }}).fill('#000000'), 
+              fontSize: '16px',  
+              fontWeight: 700  
+          } //열이름 스타일 변경 종료
         }           
       }
     };
