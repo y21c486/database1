@@ -180,28 +180,6 @@
               </ul>
             </li>
 
-            <!-- 이은옥 안전 메뉴 작업 -->
-            <li class="menu-item">
-              <a href="javascript:void(0)" class="menu-link menu-toggle">
-                <i class="menu-icon tf-icons bx bx-box"></i>
-                <div data-i18n="safety">안전</div>
-              </a>
-              <ul class="menu-sub">
-                <li class="menu-item">
-                  <a href="{{ url_for('data_leo.safety_graph') }}" class="menu-link">
-                    <div data-i18n="graph">그래프</div>
-                  </a>
-                </li>
-                <li class="menu-item">
-                  <a href="{{ url_for('data_leo.safety_table') }}" class="menu-link">
-                    <div data-i18n="table">테이블</div>
-                  </a>                
-                </li>
-              </ul>
-            </li>
-            <!-- 이은옥 안전 메뉴 종료 -->
-
-
 
             <li class="menu-item">
               <a href="javascript:void(0)" class="menu-link menu-toggle">
@@ -227,7 +205,31 @@
               </ul>
             </li>
 
-
+            <!-- 이은옥 안전 메뉴 작업 -->
+            <li class="menu-item">
+              <a href="javascript:void(0)" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons bx bx-box"></i>
+                <div data-i18n="safety">Safety</div>
+              </a>
+              <ul class="menu-sub">
+                <li class="menu-item">
+                  <a href="{{ url_for('data_leo.safety_graph') }}" class="menu-link">
+                    <div data-i18n="table">Safety Graph</div>
+                  </a>                
+                </li>
+                <li class="menu-item">
+                  <a href="{{ url_for('data_leo.safety_chart') }}" class="menu-link">
+                    <div data-i18n="graph">Safety Radar Chart</div>
+                  </a>
+                </li>
+                <li class="menu-item">
+                  <a href="{{ url_for('data_leo.safety_table') }}" class="menu-link">
+                    <div data-i18n="table">Safety from db</div>
+                  </a>                
+                </li>
+              </ul>
+            </li>
+            <!-- 이은옥 안전 메뉴 종료 -->
         
             
           </ul>
