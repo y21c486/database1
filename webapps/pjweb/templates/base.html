@@ -155,6 +155,19 @@
 
             <li class="menu-header small text-uppercase"><span class="menu-header-text">Category</span></li>
             
+            <li class="menu-item">
+              <a href="javascript:void(0)" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons bx bx-box"></i>
+                <div data-i18n="User interface">Total</div>
+              </a>
+              <ul class="menu-sub">
+                <li class="menu-item">
+                  <a href="{{ url_for('total.total_from_db') }}" class="menu-link">
+                    <div data-i18n="Accordion">Total from db</div>
+                  </a>
+                </li>
+              </ul>
+            </li>
 
             <li class="menu-item">
               <a href="javascript:void(0)" class="menu-link menu-toggle">
