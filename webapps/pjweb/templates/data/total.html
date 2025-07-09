@@ -8,7 +8,41 @@
 
 <div class="row">
     <div class="col-xl-12">
-        <h6 class="text-muted">순위</h6>
+        <!-- 상단 이름 스타일 -->
+        <style>
+        .safety-tag {
+            display: inline-block;
+            background-color: #1f2e3c;  /* 하늘색 배경 */
+            color: white;               /* 흰색 글씨 */
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-weight: bold;
+            font-size: 25px;
+            border: 5px solid #1f2e3c;
+        }
+        </style> 
+        <div class="row">
+        <div class="col-xl-12">
+            <span class="safety-tag"> 전체 자치구별 순위  </span> <br><br>
+        </div>
+        </div><!-- 상단 이름 스타일 종료-->
+
+        <style>
+        /* 컬럼 이름(헤더)에 연한 파란색 */
+        .table thead th {
+        background-color: #54677988;  /* 연한 하늘색 (Material Light Blue 50) */
+        color: #ffffff;  /* 글자 검정색으로 가독성 확보 */
+        font-weight: bold;
+        font-size: 16px;
+        }
+
+        /* 첫 번째 열(td의 첫 번째 자식)에 연한 분홍색 */
+        .table tbody td:first-child {
+        background-color: #f0ebbd;  /* 연한 분홍색 (Material Pink 50) */
+        font-weight: 500;
+        white-space: nowrap;
+        }
+        </style>
         <div class="nav-align-top mb-4">
             <ul class="nav nav-tabs" role="tablist">
                 <li class="nav-item">
