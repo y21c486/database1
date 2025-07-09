@@ -35,13 +35,13 @@
       <div class="d-flex align-items-center flex-wrap gap-2">
         <h5 class="mb-0 me-3">Category</h5>
         <div class="d-flex flex-wrap gap-2">
-          <button type="button" class="btn btn-outline-primary" onclick="location.href='{{ url_for('data.health_from_db') }}'">Health</button>
-          <button type="button" class="btn btn-outline-secondary" onclick="location.href='{{ url_for('data.culture_from_db') }}'">Culture</button>
+          <button type="button" class="btn btn-outline-primary" onclick="location.href='{{ url_for('data.health_bar_chart') }}'">Health</button>
+          <button type="button" class="btn btn-outline-secondary" onclick="location.href='{{ url_for('data.culture_bar_chart') }}'">Culture</button>
           <button type="button" class="btn btn-outline-success">Traffic</button>
           <button type="button" class="btn btn-outline-danger">Life</button>
           <button type="button" class="btn btn-outline-warning">Education</button>
-          <button type="button" class="btn btn-outline-info">Safety</button>
-          <button type="button" class="btn btn-outline-dark">Dark</button>
+          <button type="button" class="btn btn-outline-info" onclick="location.href='{{ url_for('data_leo.safety_graph') }}'">Safety</button>
+          <button type="button" class="btn btn-outline-dark">Total</button>
         </div>
       </div>
     </div>
@@ -51,27 +51,23 @@
   <div class="container">
     <div class="row align-items-stretch">
       <div class="col-md-8 col-12 mx-auto">
-        <div class="card h-100">
+        <div class="card h-100 mb-5">
           <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="card-title mb-0">TOP3 자치구</h5>
-            <div class="dropdown">
-            </div>
+            <h3 class="card-title mb-0">TOP3 자치구</h3>
+            <div class="dropdown"></div>
           </div>
           <div class="card-body">
             <div id="chart"></div>
           </div>
         </div>
       </div>
+    </div>
+  </div>
 <br><br>
  
 
-
-
-
-
   <!-- / Content -->
   {% endblock %}
-
 
 
   {% block js_block %}
@@ -79,7 +75,7 @@
   <script>
     var options = {
       series: [{
-        name: {{ total_gu[0]|tojson }},
+      name: {{ total_gu[0]|tojson }},
       data: {{ data_values_list[0]|tojson }},
         }, {
       name: {{ total_gu[1]|tojson }},
@@ -117,17 +113,25 @@
     },
     xaxis: {
       categories: {{ total_col|tojson }},
-  labels: {
-    style: {
-      colors: '#000000',     // 검정색
-      fontSize: '16px',      // 글자 크기
-      fontWeight: 700        // bold 굵기
+      labels: {
+        style: {
+          colors: Array({{ total_col | length }}).fill('#000000'),     // 검정색
+          fontSize: '16px',      // 글자 크기
+          fontWeight: 700        // bold 굵기
+        }
+      }
+    },
+    legend: {
+        labels: {
+          colors: '#000000',
+          useSeriesColors: false
+        }
     }
-  }
-}
-        };
+  };
 
     var chart = new ApexCharts(document.querySelector("#chart"), options);
     chart.render();
   </script>
   {% endblock %}
+
+  
