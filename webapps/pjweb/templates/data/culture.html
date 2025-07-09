@@ -6,6 +6,25 @@
 
 {% block content %}
 
+
+<style>
+/* 컬럼 이름(헤더)에 연한 파란색 */
+.table thead th {
+  background-color: #e3f2fd;  /* 연한 하늘색 (Material Light Blue 50) */
+  color: #000;  /* 글자 검정색으로 가독성 확보 */
+  font-weight: bold;
+}
+
+/* 첫 번째 열(td의 첫 번째 자식)에 연한 분홍색 */
+.table tbody td:first-child {
+  background-color: #fce4ec;  /* 연한 분홍색 (Material Pink 50) */
+  font-weight: 500;
+  white-space: nowrap;
+}
+</style>
+
+
+
 <div class="row">
     <div class="col-xl-12">
         <h6 class="text-muted">문화</h6>

@@ -38,7 +38,7 @@ def index():
     data=total,
     columns=["자치구", "자치구_정규화_총합계"],
     key_on="properties.name",
-    fill_color="YlGn",
+    fill_color="RdPu",
     fill_opacity=0.7,
     line_opacity=0.2,
     legend_name="parenting",
