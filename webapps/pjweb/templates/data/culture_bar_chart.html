@@ -62,7 +62,7 @@ const totalRevenueChartEl = document.querySelector('#totalRevenueChart'),
           endingShape: 'rounded'
         }
       },
-      colors: [config.colors.primary, config.colors.info],
+      colors: ['#91A3B0'],
       dataLabels: {
         enabled: false
       },
@@ -102,7 +102,7 @@ const totalRevenueChartEl = document.querySelector('#totalRevenueChart'),
         labels: {
           style: {
             fontSize: '13px',
-            colors: axisColor
+            colors: Array({{ culture_gu | length }}).fill('#000000')
           }
         },
         axisTicks: {
@@ -116,7 +116,7 @@ const totalRevenueChartEl = document.querySelector('#totalRevenueChart'),
         labels: {
           style: {
             fontSize: '13px',
-            colors: axisColor
+            colors: ['#000000']
           },
             formatter: function (val) {
                 return val.toFixed(0);

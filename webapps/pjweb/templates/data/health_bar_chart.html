@@ -102,7 +102,7 @@ const totalRevenueChartEl = document.querySelector('#totalRevenueChart'),
         labels: {
           style: {
             fontSize: '13px',
-            colors: axisColor
+            colors: Array({{ health_gu | length }}).fill('#000000')
           }
         },
         axisTicks: {
@@ -116,7 +116,7 @@ const totalRevenueChartEl = document.querySelector('#totalRevenueChart'),
         labels: {
           style: {
             fontSize: '13px',
-            colors: axisColor
+            colors: ['#000000']
           },
             formatter: function (val) {
                 return val.toFixed(0);
