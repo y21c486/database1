@@ -100,7 +100,7 @@ def culture_chart():
     culture_col = culture_chart_df.columns[1:5].str.replace("정규화_","").tolist()
     culture_dict_list = culture_chart_df.iloc[:, 0:5].to_dict(orient='records')
 
-    selected_gu = request.args.get('gu', '강남구')
+    selected_gu = request.args.get('gu', '종로구')
 
     culture_list = None
     for row in culture_dict_list:
