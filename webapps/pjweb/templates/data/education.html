@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block title_block %}
+<title>Education Dashboard</title>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-xl-12">
+    <h6 class="text-muted">교육 대시보드</h6>
+
+    <!-- 🔽 탭 메뉴 시작 -->
+    <div class="nav-align-top mb-4">
+      <ul class="nav nav-tabs" role="tablist">
+
+        <!-- 🟢 교육 탭 -->
+        <li class="nav-item">
+          <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab"
+            data-bs-target="#tab-education" aria-controls="tab-education" aria-selected="true">
+            교육
+          </button>
+        </li>
+
+        <!-- 🟠 방과후시설 탭 -->
+        <li class="nav-item">
+          <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+            data-bs-target="#tab-after" aria-controls="tab-after" aria-selected="false">
+            방과후시설
+          </button>
+        </li>
+
+        <!-- 🔵 유치원밀도 탭 -->
+        <li class="nav-item">
+          <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+            data-bs-target="#tab-kindergarten" aria-controls="tab-kindergarten" aria-selected="false">
+            유치원밀도
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+            data-bs-target="#tab-kindergarten" aria-controls="tab-kindergarten" aria-selected="false">
+            초등학교밀도
+          </button>
+        </li>
+
+      </ul>
+
+      <!-- 🔽 탭 내용 -->
+      <div class="tab-content">
+
+        <!-- 🟢 교육 탭 내용 -->
+        <div class="tab-pane fade show active" id="tab-education" role="tabpanel">
+          <div class="table-responsive">
+            <table class="table">
+              <thead class="table-light">
+                <tr>
+                  {% for cname in col[0] %}
+                  <th>{{ cname }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in df[0] %}
+                <tr>
+                  {% for cell in row %}
+                  <td>{{ cell }}</td>
+                  {% endfor %}
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 🟠 방과후시설 탭 내용 -->
+        <div class="tab-pane fade" id="tab-after" role="tabpanel">
+          <div class="table-responsive">
+            <table class="table">
+              <thead class="table-light">
+                <tr>
+                  {% for cname in col[1] %}
+                  <th>{{ cname }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in df[1] %}
+                <tr>
+                  {% for cell in row %}
+                  <td>{{ cell }}</td>
+                  {% endfor %}
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+<!-- 🔵 유치원밀도 탭 내용 -->
+        <div class="tab-pane fade" id="tab-kindergarten" role="tabpanel">
+          <div class="table-responsive">
+            <table class="table">
+              <thead class="table-light">
+                <tr>
+                  {% for cname in col[2] %}
+                  <th>{{ cname }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in df[2] %}
+                <tr>
+                  {% for cell in row %}
+                  <td>{{ cell }}</td>
+                  {% endfor %}
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 초등학교 밀도-->
+        <div class="tab-pane fade" id="tab-kindergarten" role="tabpanel">
+          <div class="table-responsive">
+            <table class="table">
+              <thead class="table-light">
+                <tr>
+                  {% for cname in col[3] %}
+                  <th>{{ cname }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in df[3] %}
+                <tr>
+                  {% for cell in row %}
+                  <td>{{ cell }}</td>
+                  {% endfor %}
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div> <!-- tab-content 끝 -->
+    </div> <!-- nav-align-top 끝 -->
+
+  </div>
+</div>
+{% endblock %}

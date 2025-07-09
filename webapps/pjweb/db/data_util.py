@@ -342,3 +342,103 @@ def select_culture_rank():
             conn.close()
 
     return rows
+
+def select_education():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="192.168.0.158", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from education order by Final_Overall_Ranking"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+def select_facilities():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="192.168.0.158", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from facilities order by Ranking"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+def select_kindergarten_density():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="192.168.0.158", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from kindergarten_density order by Ranking"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+def select_Elementary_school_density():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="192.168.0.158", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from Elementary_school_density order by ranking"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
