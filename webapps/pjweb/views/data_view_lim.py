@@ -12,38 +12,73 @@ from ..db import data_util
 
 data_lim_bp = Blueprint('data_lim', __name__, url_prefix='/data')
 
-# @data_lim_bp.route('transportation-from-db', methods=['GET'])
-# def transportation_from_db():
-#     rows = data_util.select_transportion()
-#     df_transportation = pd.DataFrame(rows, columns=['자치구', '대여소 개수 순위', '정류장 수 순위', '지하철역 수 순위', '교통문화지수 순위', '전체합계', '전체순위'])
 
-    # rows = data_util.select_pedia()
-    # df_pedia = pd.DataFrame(rows, columns=['자치구', '소아청소년과수', '순위'])
+#교통
+@data_lim_bp.route('/transportation_table_db', methods=['GET'])
+def transportation_table_db():
+    rows = data_util.select_transportation()
+    df_transportation = pd.DataFrame(rows, columns=['자치구', '대여소 개수 순위', '정류장 수 순위', '지하철역 수 순위', '교통문화지수 순위', '전체합계', '전체순위'])
 
-    # rows = data_util.select_obstet()
-    # df_obstet = pd.DataFrame(rows, columns=['자치구', '산부인과수', '순위'])
+    rows = data_util.select_bicycle()
+    df_bicycle = pd.DataFrame(rows, columns=['자치구', '대여소개수', '순위', '정규화_대여소개수'])
 
-    # rows = data_util.select_center()
-    # df_center = pd.DataFrame(rows, columns=['자치구', '보건소', '보건분소', '보건지소', '보건소_총개수', '순위'])
+    rows = data_util.select_bus()
+    df_bus = pd.DataFrame(rows, columns=['자치구','정류장수','순위','정규화_정류장수'])
 
-    # rows = data_util.select_mental()
-    # df_mental = pd.DataFrame(rows, columns=['자치구', '광역정신건강복지센터 수', '기초정신건강복지센터 수', '중독관리통합지원센터 수', '주간재활시설 수', '공동생활가정 수', '지역사회전환시설 수', '직업재활시설 수', '아동청소년정신건강지원시설 수', '중독자재활시설 수', '종합시설 수', '정신건강증진기관수_총합계', '순위'])
+    rows = data_util.select_metro()
+    df_metro = pd.DataFrame(rows, columns=['자치구', '지하철역_수', '순위', '정규화_지하철역수'])
 
-    # rows = data_util.select_doctor()
-    # df_doctor = pd.DataFrame(rows, columns=['자치구', '인구_천명당_의사수', '순위'])
+    rows = data_util.select_traffic()
+    df_traffic = pd.DataFrame(rows, columns=['자치구', '교통문화지수', '순위', '정규화_교통문화지수'])
+    return render_template('data/transportation_table.html', dfs=[df_transportation, df_bicycle, df_bus, df_metro, df_traffic])
 
-    # rows = data_util.select_unmet()
-    # df_unmet = pd.DataFrame(rows, columns=['자치구', '미충족의료율', '순위'])
+@data_lim_bp.route('/transportation_chart', methods=['GET'])
+def transportation_chart():
 
-    # return render_template('data/transportation.html', dfs=[df_transportation ])
+    bp_path = data_lim_bp.root_path
+    root_path = Path(bp_path).parent
+    file_path = os.path.join(root_path, 'templates/data_files', 'Transportation_nor.csv')
+    safety_chart_df = pd.read_csv(file_path)
 
+    safety_gu = safety_chart_df['자치구'].tolist()
+    safety_col = safety_chart_df.columns[1:5].str.split().tolist()
+    safety_dict_list = safety_chart_df.iloc[:, 0:5].to_dict(orient='records')
 
+    selected_gu = request.args.get('gu', '강남구')
 
+    safety_list = None
+    for row in safety_dict_list:
+        if row['자치구'] == selected_gu:
+            safety_list = row
+            break   
 
+    if safety_list:
+        data_values = [v * 100 for k, v in safety_list.items() if k != '자치구']
+    else:
+        data_values = []
 
+    return render_template(
+        'data/Transportation_chart.html',
+        safety_gu=safety_gu,
+        safety_col=safety_col,
+        data_values=data_values,
+        selected_gu=selected_gu
+    )
 
+@data_lim_bp.route("/transportation_graph", methods=['GET'])
+def transportation_graph():
 
+    bp_path = data_lim_bp.root_path
+    root_path = Path(bp_path).parent
+    file_path = os.path.join(root_path, 'data_files', 'Transportation_nor.csv')
+    culture_bar_df = pd.read_csv(file_path)
 
+    culture_gu = culture_bar_df['자치구'].tolist()
+    culture_mask = culture_bar_df['자치구'] == culture_gu
+    culture_data = (culture_bar_df[culture_mask]['문화_정규화_총합계'] * 10).tolist()
+    
+
+    return render_template('data/transportation_graph.html', culture_gu=culture_gu, culture_data=culture_data)
 
 
 
@@ -59,7 +94,7 @@ def livability_graph():
     safety_mask = livability_chart_df['자치구'] == safety_gu
     safety_data = (livability_chart_df[safety_mask]['전체합계'] * 10).tolist()
 
-    return render_template('data_files/livability_graph.html', safety_gu=safety_gu, safety_data=safety_data)    
+    return render_template('data/livability_graph.html', safety_gu=safety_gu, safety_data=safety_data)    
 
 
 @data_lim_bp.route('/livability_chart', methods=['GET'])
@@ -88,7 +123,7 @@ def livability_chart():
         data_values = []
 
     return render_template(
-        'data_files/livability_chart.html',
+        'data/livability_chart.html',
         safety_gu=safety_gu,
         safety_col=safety_col,
         data_values=data_values,
@@ -97,7 +132,7 @@ def livability_chart():
 
 
 
-@data_lim_bp.route('/livability_table', methods=['GET'])
+@data_lim_bp.route('/livability', methods=['GET'])
 def livability_table():
     bp_path = data_lim_bp.root_path
     root_path = Path(bp_path).parent
@@ -120,7 +155,7 @@ def livability_table():
     dfs = [livability_df ,apt_df, fin_df, green_df, machine_df, park_df, worker_df]
 
     return render_template(
-        'data_files/livability_table.html',
+        'data/livability_table.html',
         dfs=dfs,
         # livability_table = livability_df.to_dict(orient='records'),
         # apt_table = apt_df.to_dict(orient='records'), 
