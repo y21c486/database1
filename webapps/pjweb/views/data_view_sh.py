@@ -15,7 +15,7 @@ data_bp = Blueprint('data', __name__, url_prefix="/data")
 @data_bp.route('health-from-db', methods=['GET'])
 def health_from_db():
     rows = data_util.select_health()
-    df_health = pd.DataFrame(rows, columns=['자치구', '의사수_순위', '산부인과수_순위', '소아청소년과수_순위', '보건소개수_순위', '정신건강증진기관수_순위', '미충족의료율_순위', '보건_순위_총합계', '보건_순위_평균', '보건_순위'])
+    df_health = pd.DataFrame(rows, columns=['자치구', '의사수', '산부인과수', '소아청소년과수', '보건소개수', '정신건강증진기관수', '미충족의료율', '총합계', '평균', '전체순위'])
 
     rows = data_util.select_pedia()
     df_pedia = pd.DataFrame(rows, columns=['자치구', '소아청소년과수', '순위'])
@@ -43,7 +43,7 @@ def health_from_db():
 @data_bp.route('culture-from-db', methods=['GET'])
 def culture_from_db():
     rows = data_util.select_culture_rank()
-    df_culture = pd.DataFrame(rows, columns=['자치구', '문화기반시설수_순위', '공연장수_순위', '도서관수_순위', '공공체육시설수_순위', '문화_순위_총합계', '문화_순위_평균', '문화_순위'])
+    df_culture = pd.DataFrame(rows, columns=['자치구', '문화기반시설수', '공연장수', '도서관수', '공공체육시설수', '총합계', '평균', '전체순위'])
 
     rows = data_util.select_infra()
     df_infra = pd.DataFrame(rows, columns=['자치구', '십만명당_문화기반시설수', '순위'])
@@ -145,3 +145,20 @@ def culture_bar_chart():
 
     return render_template('data/culture_bar_chart.html', culture_gu=culture_gu, culture_data=culture_data)
 
+
+@data_bp.route("QnA", methods=['GET'])
+def qna():
+
+    bp_path = data_bp.root_path
+    root_path = Path(bp_path).parent
+    birth_path = os.path.join(root_path, 'data_files', 'birth_rate_rank.csv')
+    pop_path = os.path.join(root_path, 'data_files', '2024_population.csv')
+    sat_path = os.path.join(root_path, 'data_files', '2024_satisfaction.csv')
+
+    birth_rate_df = pd.read_csv(birth_path)
+    pop_df = pd.read_csv(pop_path)
+    sat_df = pd.read_csv(sat_path)
+
+    dfs=[birth_rate_df, pop_df, sat_df]
+
+    return render_template('data/qna.html', dfs=dfs)

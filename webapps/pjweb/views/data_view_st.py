@@ -15,7 +15,7 @@ data_st_bp = Blueprint('stzoo', __name__, url_prefix="/data")
 @data_st_bp.route('education-from-db', methods=['GET'])
 def education_from_db():
     rows1 = data_util.select_education()
-    df_education1 = pd.DataFrame(rows1, columns=['자치구', '방과후시설_순위', '초등학교밀도_순위', '유치원밀도_순위', '어린이밀도_순위', '학원수_순위', '순위_총합', '평균_순위', '최종_종합순위'])
+    df_education1 = pd.DataFrame(rows1, columns=['자치구', '방과후시설', '초등학교밀도', '유치원밀도', '어린이밀도', '학원수', '총합', '평균', '전체순위'])
     col1 = df_education1.columns
     df1 = df_education1.values.tolist()
 
