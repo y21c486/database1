@@ -493,3 +493,4 @@ def select_academies():
 
     return rows
 
+

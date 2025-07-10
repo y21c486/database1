@@ -211,6 +211,33 @@
             </li>
             <!-- 이은옥 안전 메뉴 종료 -->
              
+            <!-- 임도헌 생활 메뉴 작업 -->
+            <li class="menu-item">
+              <a href="javascript:void(0)" class="menu-link menu-toggle">
+                <i class="menu-icon tf-icons bx bx-box"></i>
+                <div data-i18n="living">Livability</div>
+              </a>
+              <ul class="menu-sub">
+                <li class="menu-item">
+                  <a href="{{ url_for('data_lim.livability_graph') }}" class="menu-link">
+                    <div data-i18n="table">전체 순위</div>
+                  </a>                
+                </li>
+                <li class="menu-item">
+                  <a href="{{ url_for('data_lim.livability_chart') }}" class="menu-link">
+                    <div data-i18n="graph">구별 레이더맵</div>
+                  </a>
+                </li>
+                <li class="menu-item">
+                  <a href="{{ url_for('data_lim.livability_table') }}" class="menu-link">
+                    <div data-i18n="table">데이터 분석표</div>
+                  </a>                
+                </li>
+              </ul>
+            </li>
+            <!-- 임도헌 생활 메뉴 종료 -->
+
+
             <li class="menu-item">
               <a href="javascript:void(0)" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons bx bx-box"></i>
