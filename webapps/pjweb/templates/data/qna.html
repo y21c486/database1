@@ -1,0 +1,464 @@
+{% extends 'base.html' %}
+
+{% block title_block %}
+<title>QnA Data Table</title>
+{% endblock %}
+
+{% block content %}
+
+<style>
+  /* 테이블 헤더 - 연한 하늘색 배경, 검정 텍스트 */
+  .table thead th {
+    background-color: #e3f2fd;  /* 연한 하늘색 (Material Light Blue 50) */
+    color: #000;
+    font-weight: bold;
+  }
+
+  /* 테이블 첫 번째 열 - 연한 분홍색 배경, 중간 굵기 텍스트 */
+  .table tbody td:first-child {
+    background-color: #fce4ec;  /* 연한 분홍색 (Material Pink 50) */
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* 버튼 - 연한 파랑 배경 */
+  .btn-blue {
+    background-color: #e6f0ff !important;
+  }
+
+  /* 버튼 - 연한 분홍색 배경 */
+  .btn-pink {
+    background-color: #ffe6f0 !important;
+  }
+
+  /* 아코디언 버튼 텍스트 색상 */
+  .accordion-button {
+    color: #333;
+  }
+</style>
+
+
+<div class="row">
+    <div class="col-xl-12">
+        <h6 class="text-muted">QnA</h6>
+        <div class="nav-align-top mb-4">
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item">
+                    <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab"
+                        data-bs-target="#navs-top-health" aria-controls="navs-top-home" aria-selected="true">
+                        QnA
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+                        data-bs-target="#navs-top-pedia" aria-controls="navs-top-profile" aria-selected="false">
+                        출산율
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+                        data-bs-target="#navs-top-obstet" aria-controls="navs-top-profile" aria-selected="false">
+                        인구수
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+                        data-bs-target="#navs-top-center" aria-controls="navs-top-messages" aria-selected="false">
+                        생활환경 만족도
+                    </button>
+                </li>
+                 
+            </ul>
+
+            <div class="tab-content">
+
+                <div class="tab-pane fade show active" id="navs-top-health" role="tabpanel">
+
+                    <div class="accordion mt-3" id="accordionExample">
+                        <div class="card accordion-item active">
+                            <h2 class="accordion-header" id="headingOne">
+                            <button
+                                class="accordion-button btn-blue"
+                                type="button"
+                                class="accordion-button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#accordionOne"
+                                aria-expanded="true"
+                                aria-controls="accordionOne"
+                            >
+                                육아하기좋은 자치구로 이사할수 있을까?
+                            </button>
+                            </h2>
+
+                            <div
+                            id="accordionOne"
+                            class="accordion-collapse collapse show"
+                            data-bs-parent="#accordionExample"
+                            >
+                            <div class="accordion-body">
+                                Lemon drops chocolate cake gummies carrot cake chupa chups muffin topping. Sesame snaps icing
+                                marzipan gummi bears macaroon dragée danish caramels powder. Bear claw dragée pastry topping
+                                soufflé. Wafer gummi bears marshmallow pastry pie.
+                            </div>
+                            </div>
+                        </div>
+                        <div class="card accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                            <button
+                                class="accordion-button btn-pink"
+                                type="button"
+                                class="accordion-button collapsed"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#accordionTwo"
+                                aria-expanded="false"
+                                aria-controls="accordionTwo"
+                            >
+                                육아하기좋은 자치구 결과와 생활환경 만족도와 일치할까?
+                            </button>
+                            </h2>
+                            <div
+                            id="accordionTwo"
+                            class="accordion-collapse collapse"
+                            aria-labelledby="headingTwo"
+                            data-bs-parent="#accordionExample"
+                            >
+                            <div class="accordion-body">
+                                pearsonr 분석으로 상관관계를 확인해본 결과 유의하지 않았으며, 이는 시민들이 공공시설의 양보다 체감 만족도에 더 영향을 받는다는 것으로 보입니다.
+                            </div>
+                            </div>
+                        </div>
+                        <div class="card accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                            <button
+                                class="accordion-button btn-blue"
+                                type="button"
+                                class="accordion-button collapsed"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#accordionThree"
+                                aria-expanded="false"
+                                aria-controls="accordionThree"
+                            >
+                                행복지수와는 일치할까?
+                            </button>
+                            </h2>
+                            <div
+                            id="accordionThree"
+                            class="accordion-collapse collapse"
+                            aria-labelledby="headingThree"
+                            data-bs-parent="#accordionExample"
+                            >
+                            <div class="accordion-body">
+                                전체적인 결과는 상관관계는 없었지만, 지역안전등급(교통사고, 화재, 범죄, 생활안전, 자살, 감염병 등급), 어린이교통사교 발생과 행복지수의 자치구와 유사한 결과가 확인되었다. 
+                                이는 안전한 자치구에서 행복지수(건강, 재정, 친지친구관계, 가정, 사회생활)를 높게 느끼는 것으로 확인되었습니다
+                            </div>
+                            </div>
+                        </div>
+                        <div class="card accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                            <button
+                                class="accordion-button btn-pink"
+                                type="button"
+                                class="accordion-button collapsed"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#accordionFour"
+                                aria-expanded="false"
+                                aria-controls="accordionFour"
+                            >
+                                어린이교통사고가 많은 자치구는 CCTV가 많을까?
+                            </button>
+                            </h2>
+                            <div
+                            id="accordionFour"
+                            class="accordion-collapse collapse"
+                            aria-labelledby="headingFour"
+                            data-bs-parent="#accordionExample"
+                            >
+                            <div class="accordion-body">
+                                교통사고 
+                            </div>
+                            </div>
+                        </div>
+                        <div class="card accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                            <button
+                                class="accordion-button btn-blue"
+                                type="button"
+                                class="accordion-button collapsed"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#accordionFive"
+                                aria-expanded="false"
+                                aria-controls="accordionFive"
+                            >
+                                시외통근자가 많은 자치구는 교통 전체순위가 높을까?
+                            </button>
+                            </h2>
+                            <div
+                            id="accordionFive"
+                            class="accordion-collapse collapse"
+                            aria-labelledby="headingFive"
+                            data-bs-parent="#accordionExample"
+                            >
+                            <div class="accordion-body">
+                                교통사고 
+                            </div>
+                            </div>
+                        </div>
+                        <div class="card accordion-item">
+                            <h2 class="accordion-header" id="headingSix">
+                            <button
+                                class="accordion-button btn-pink"
+                                type="button"
+                                class="accordion-button collapsed"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#accordionSix"
+                                aria-expanded="false"
+                                aria-controls="accordionSix"
+                            >
+                                학생수가(초등학교이하) 많은 자치구는 방과후시설이 많을까?
+                            </button>
+                            </h2>
+                            <div
+                            id="accordionSix"
+                            class="accordion-collapse collapse"
+                            aria-labelledby="headingSix"
+                            data-bs-parent="#accordionExample"
+                            >
+                            <div class="accordion-body">
+                                교통사고 
+                            </div>
+                            </div>
+                        </div>
+                        <div class="card accordion-item">
+                            <h2 class="accordion-header" id="headingSeven">
+                            <button
+                                class="accordion-button btn-blue"
+                                type="button"
+                                class="accordion-button collapsed"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#accordionSeven"
+                                aria-expanded="false"
+                                aria-controls="accordionSeven"
+                            >
+                                재정력이 좋은 자치구에는 공공시설수가 많을까?
+                            </button>
+                            </h2>
+                            <div
+                            id="accordionSeven"
+                            class="accordion-collapse collapse"
+                            aria-labelledby="headingSeven"
+                            data-bs-parent="#accordionExample"
+                            >
+                            <div class="accordion-body">
+                                교통사고 
+                            </div>
+                            </div>
+                        </div>
+                        <div class="card accordion-item">
+                            <h2 class="accordion-header" id="headingEight">
+                            <button
+                                class="accordion-button btn-pink"
+                                type="button"
+                                class="accordion-button collapsed"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#accordionEight"
+                                aria-expanded="false"
+                                aria-controls="accordionEight"
+                            >
+                                초등학생이하 인구가 많은 자치구는 소아청소년과가 확보되어있을까?
+                            </button>
+                            </h2>
+                            <div
+                            id="accordionEight"
+                            class="accordion-collapse collapse"
+                            aria-labelledby="headingEight"
+                            data-bs-parent="#accordionExample"
+                            >
+                            <div class="accordion-body">
+                                교통사고 
+                            </div>
+                            </div>
+                        </div>
+                        <div class="card accordion-item">
+                            <h2 class="accordion-header" id="headingNine">
+                            <button
+                                class="accordion-button btn-blue"
+                                type="button"
+                                class="accordion-button collapsed"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#accordionNine"
+                                aria-expanded="false"
+                                aria-controls="accordionNine"
+                            >
+                                출산율이 높은 자치구에는 산부인과수도 많을까?
+                            </button>
+                            </h2>
+                            <div
+                            id="accordionNine"
+                            class="accordion-collapse collapse"
+                            aria-labelledby="headingNine"
+                            data-bs-parent="#accordionExample"
+                            >
+                            <div class="accordion-body">
+                                교통사고 
+                            </div>
+                            </div>
+                        </div>
+                        <div class="card accordion-item">
+                            <h2 class="accordion-header" id="headingTen">
+                            <button
+                                class="accordion-button btn-pink"
+                                type="button"
+                                class="accordion-button collapsed"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#accordionTen"
+                                aria-expanded="false"
+                                aria-controls="accordionTen"
+                            >
+                                아이들이 많이 태어난 자치구는 어린이집이 많을까?
+                            </button>
+                            </h2>
+                            <div
+                            id="accordionTen"
+                            class="accordion-collapse collapse"
+                            aria-labelledby="headingTen"
+                            data-bs-parent="#accordionExample"
+                            >
+                            <div class="accordion-body">
+                                교통사고 
+                            </div>
+                            </div>
+                        </div>
+                        <div class="card accordion-item">
+                            <h2 class="accordion-header" id="headingEleven">
+                            <button
+                                class="accordion-button btn-blue"
+                                type="button"
+                                class="accordion-button collapsed"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#accordionEleven"
+                                aria-expanded="false"
+                                aria-controls="accordionEleven"
+                            >
+                                인구가 많은 자치구일수록 더 살기 좋을까?
+                            </button>
+                            </h2>
+                            <div
+                            id="accordionEleven"
+                            class="accordion-collapse collapse"
+                            aria-labelledby="headingEleven"
+                            data-bs-parent="#accordionExample"
+                            >
+                            <div class="accordion-body">
+                                교통사고 
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+
+                        
+                </div>
+
+                    <div class="tab-pane fade" id="navs-top-pedia" role="tabpanel">
+                    
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="table-light">
+                                <tr>
+                                    {% for cname in dfs[0].columns %}
+                                    <th>{{ cname }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody class="table-border-bottom-0">
+                                {% for row in dfs[0].values %}
+                                <tr>
+                                    {% for col in row %}
+                                    <td>{{col}}</td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+
+
+
+                <div class="tab-pane fade" id="navs-top-obstet" role="tabpanel">
+                    
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="table-light">
+                                <tr>
+                                    {% for cname in dfs[1].columns %}
+                                    <th>{{ cname }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody class="table-border-bottom-0">
+                                {% for row in dfs[1].values %}
+                                <tr>
+                                    {% for col in row %}
+                                    <td>{{col}}</td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+
+
+
+                <div class="tab-pane fade" id="navs-top-center" role="tabpanel">
+                    
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="table-light">
+                                <tr>
+                                    {% for cname in dfs[2].columns %}
+                                    <th>{{ cname }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody class="table-border-bottom-0">
+                                {% for row in dfs[2].values %}
+                                <tr>
+                                    {% for col in row %}
+                                    <td>{{col}}</td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+            
+           
+            
+        </div>
+    </div>
+
+</div>
+
+
+
+
+{% endblock %}

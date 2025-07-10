@@ -145,3 +145,20 @@ def culture_bar_chart():
 
     return render_template('data/culture_bar_chart.html', culture_gu=culture_gu, culture_data=culture_data)
 
+
+@data_bp.route("QnA", methods=['GET'])
+def qna():
+
+    bp_path = data_bp.root_path
+    root_path = Path(bp_path).parent
+    birth_path = os.path.join(root_path, 'data_files', 'birth_rate_rank.csv')
+    pop_path = os.path.join(root_path, 'data_files', '2024_population.csv')
+    sat_path = os.path.join(root_path, 'data_files', '2024_satisfaction.csv')
+
+    birth_rate_df = pd.read_csv(birth_path)
+    pop_df = pd.read_csv(pop_path)
+    sat_df = pd.read_csv(sat_path)
+
+    dfs=[birth_rate_df, pop_df, sat_df]
+
+    return render_template('data/qna.html', dfs=dfs)
