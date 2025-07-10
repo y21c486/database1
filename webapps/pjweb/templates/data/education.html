@@ -7,7 +7,40 @@
 {% block content %}
 <div class="row">
   <div class="col-xl-12">
-    <h6 class="text-muted">교육 대시보드</h6>
+        <!-- 안전 상단 이름 스타일 -->
+        <style>
+        .safety-tag {
+            display: inline-block;
+            background-color: #E29500;  /* 하늘색 배경 */
+            color: white;               /* 흰색 글씨 */
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-weight: bold;
+            font-size: 25px;
+            border: 5px solid #E29500;
+        }
+        </style> 
+        <div class="row">
+        <div class="col-xl-12">
+            <span class="safety-tag"> 교육부분 자치구별 순위  </span> <br><br>
+        </div>
+        </div><!-- 안전 상단 이름 스타일 종료-->
+        <style>
+        /* 컬럼 이름(헤더)에 연한 파란색 */
+        .table thead th {
+        background-color: #dac7f8;  /* 연한 하늘색 (Material Light Blue 50) */
+        color: #000;  /* 글자 검정색으로 가독성 확보 */
+        font-weight: bold;
+        font-size: 14px;
+        }
+
+        /* 첫 번째 열(td의 첫 번째 자식)에 연한 분홍색 */
+        .table tbody td:first-child {
+        background-color: #e0f5ee;  /* 연한 분홍색 (Material Pink 50) */
+        font-weight: 500;
+        white-space: nowrap;
+        }
+        </style>
 
     <!-- 🔽 탭 메뉴 시작 -->
     <div class="nav-align-top mb-4">
@@ -44,9 +77,16 @@
           </button>
 
           <li class="nav-item">
-          <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
-            data-bs-target="#tab-Daycare_center_density" aria-controls="tab-Daycare_center_density" aria-selected="false">
+          <button type="button" class="nav-link" role="tab" data-bs-toggle="tab" 
+            data-bs-target="#tab-daycare" aria-controls="tab-daycare" aria-selected="false">
             어린이집밀도
+          </button>
+</li>
+
+        <li class="nav-item">
+          <button type="button" class="nav-link" role="tab" data-bs-toggle="tab"
+            data-bs-target="#tab-academies" aria-controls="tab-academies" aria-selected="false">
+            학원수
           </button>
         </li>
 
@@ -151,33 +191,51 @@
         </div>
 
 
-        <!-- 어린이집 밀도-->
-        <div class="tab-pane fade" id="tab-Daycare_center_density" role="tabpanel">
-          <div class="table-responsive">
-            <table class="table">
-              <thead class="table-light">
-                <tr>
-                  {% for cname in col[4] %}
-                  <th>{{ cname }}</th>
-                  {% endfor %}
-                </tr>
-              </thead>
-              <tbody>
-                {% for row in df[4] %}
-                <tr>
-                  {% for cell in row %}
-                  <td>{{ cell }}</td>
-                  {% endfor %}
-                </tr>
-                {% endfor %}
-              </tbody>
-            </table>
-          </div>
-        </div>
+      <!-- 어린이집밀도 -->
+    <div class="tab-pane fade" id="tab-daycare" role="tabpanel">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              {% for cname in col[4] %}
+              <th>{{ cname }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in df[4] %}
+            <tr>
+              {% for c in row %}
+              <td>{{ c }}</td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
 
-      </div> <!-- tab-content 끝 -->
-    </div> <!-- nav-align-top 끝 -->
-
-  </div>
-</div>
+    <!-- 학원수 -->
+    <div class="tab-pane fade" id="tab-academies" role="tabpanel">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              {% for cname in col[5] %}
+              <th>{{ cname }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in df[5] %}
+            <tr>
+              {% for c in row %}
+              <td>{{ c }}</td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
 {% endblock %}
