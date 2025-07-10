@@ -167,8 +167,20 @@
               </a>
               <ul class="menu-sub">
                 <li class="menu-item">
+                  <a href="{{ url_for('stzoo.education_bar_chart') }}" class="menu-link">
+                    <div data-i18n="Accordion">전체 순위</div>
+                  </a>
+              </ul>
+              <ul class="menu-sub">
+                <li class="menu-item">
                   <a href="{{ url_for('stzoo.education_from_db') }}" class="menu-link">
                     <div data-i18n="Accordion">데이터 분석표</div>
+                  </a>
+              </ul>
+              <ul class="menu-sub">
+            <li class="menu-item">
+                  <a href="{{ url_for('stzoo.education_chart') }}" class="menu-link">
+                    <div data-i18n="Accordion">구별 레이더맵</div>
                   </a>
               </ul>
             </li>

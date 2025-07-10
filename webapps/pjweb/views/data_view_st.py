@@ -49,4 +49,42 @@ def education_from_db():
     return render_template('data/education.html', col=[col1,col2,col3,col4,col5,col6], df=[df1,df2,df3,df4,df5,df6])
 
 
+@data_st_bp.route("education_chart", methods=['GET'])
+def education_chart():
 
+    bp_path = data_st_bp.root_path
+    root_path = Path(bp_path).parent
+    file_path = os.path.join(root_path, 'data_files', 'education_nor.csv')
+    education_chart_df = pd.read_csv(file_path)
+
+    education_gu = education_chart_df['자치구'].tolist()
+    education_col = education_chart_df.columns[1:5].str.replace("정규화_","").tolist()
+    education_dict_list = education_chart_df.iloc[:, 0:5].to_dict(orient='records')
+
+    selected_gu = request.args.get('gu', '종로구')
+
+    education_list = None
+    for row in education_dict_list:
+        if row['자치구'] == selected_gu:
+            education_list = row
+            break
+    
+    data_values = [v * 100 for k, v in education_list.items() if k !='자치구']
+
+    return render_template('data/education_chart.html', education_gu=education_gu, data_values=data_values, education_col=education_col, selected_gu=selected_gu)
+
+
+@data_st_bp.route("education_bar_chart", methods=['GET'])
+def education_bar_chart():
+
+    bp_path = data_st_bp.root_path
+    root_path = Path(bp_path).parent
+    file_path = os.path.join(root_path, 'data_files', 'education_nor.csv')
+    education_bar_df = pd.read_csv(file_path)
+
+    education_gu = education_bar_df['자치구'].tolist()
+    education_mask = education_bar_df['자치구'] == education_gu
+    education_data = (education_bar_df[education_mask]['종합점수'] * 10).tolist()
+    
+
+    return render_template('data/education_bar_chart.html', education_gu=education_gu, education_data=education_data)
