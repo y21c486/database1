@@ -114,7 +114,7 @@ def education_bar_chart():
     data=total,
     columns=["자치구", "종합점수"],
     key_on="properties.name",
-    fill_color="Oranges",
+    fill_color="YlOrBr",
     fill_opacity=0.7,
     line_opacity=0.2,
     legend_name="parenting",
