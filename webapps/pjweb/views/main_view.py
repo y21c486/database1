@@ -30,7 +30,7 @@ def index():
     file_path3 = os.path.join(root_path3, 'data_files', 'total_nor.csv')
     total = pd.read_csv(file_path3)
 
-    m = folium.Map(location=[37.566764, 126.978266], zoom_start=11)
+    m = folium.Map(location=[37.566764, 126.978266], zoom_start=11, tiles="CartoDB positron")
 
     folium.Choropleth(
     geo_data=seoul_geo,
