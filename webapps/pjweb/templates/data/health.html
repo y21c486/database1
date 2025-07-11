@@ -26,7 +26,24 @@
 
 <div class="row">
     <div class="col-xl-12">
-        <h6 class="text-muted">보건</h6>
+        <!-- 안전 상단 이름 스타일 -->
+        <style>
+        .safety-tag {
+            display: inline-block;
+            background-color: #a58eff;  /* 하늘색 배경 */
+            color: white;               /* 흰색 글씨 */
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-weight: bold;
+            font-size: 25px;
+            border: 5px solid #a58eff;
+        }
+        </style> 
+        <div class="row">
+        <div class="col-xl-12">
+            <span class="safety-tag"> 보건부분 자치구별 순위  </span> <br><br>
+        </div>
+        </div><!-- 안전 상단 이름 스타일 종료-->
         <div class="nav-align-top mb-4">
             <ul class="nav nav-tabs" role="tablist">
                 <li class="nav-item">
@@ -83,7 +100,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[0].columns %}
-                                    <th>{{ cname }}</th>
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;">{{ cname }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>
@@ -109,7 +126,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[1].columns %}
-                                    <th>{{ cname }}</th>
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;">{{ cname }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>
@@ -134,7 +151,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[2].columns %}
-                                    <th>{{ cname }}</th>
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;">{{ cname }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>
@@ -159,7 +176,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[3].columns %}
-                                    <th>{{ cname }}</th>
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;">{{ cname }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>
@@ -184,7 +201,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[4].columns %}
-                                    <th>{{ cname }}</th>
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;">{{ cname }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>
@@ -210,7 +227,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[5].columns %}
-                                    <th>{{ cname }}</th>
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;">{{ cname }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>
@@ -236,7 +253,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[6].columns %}
-                                    <th>{{ cname }}</th>
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;">{{ cname }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>

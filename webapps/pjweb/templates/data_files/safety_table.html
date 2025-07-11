@@ -124,7 +124,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[0].columns %}
-                                    <th style="font-size: 14px; font-weight: 500; color: black; background-color: #d6e6f8;{% if loop.index0 == 0 %}min-width: 120px; {% endif %}"> <!-- 첫 열 배경색 -->
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;"> <!-- 첫 열 배경색 -->
                                     {{ cname }}
                                     </th>
                                     {% endfor %}
@@ -134,7 +134,7 @@
                                 {% for row in dfs[0].values %}
                                 <tr>
                                     {% for col in row %}
-                                    <td style="{% if loop.index0 == 0 %}min-width: 50px; background-color: #FFF0F5;{% endif %}">{{col}}</td> <!-- 첫 행 배경색 -->
+                                    <td>{{col}}</td> <!-- 첫 행 배경색 -->
                                     {% endfor %}
                                 </tr>
                                 {% endfor %}
@@ -152,7 +152,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[1].columns %}
-                                    <th>{{ cname }}</th>
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;">{{ cname }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>
@@ -177,7 +177,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[2].columns %}
-                                    <th>{{ cname }}</th>
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;">{{ cname }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>
@@ -202,7 +202,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[3].columns %}
-                                    <th>{{ cname }}</th>
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;">{{ cname }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>
@@ -227,7 +227,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[4].columns %}
-                                    <th>{{ cname }}</th>
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;">{{ cname }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>
@@ -253,7 +253,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[5].columns %}
-                                    <th>{{ cname }}</th>
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;">{{ cname }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>
@@ -279,7 +279,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[6].columns %}
-                                    <th>{{ cname }}</th>
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;">{{ cname }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>
@@ -303,7 +303,7 @@
                             <thead class="table-light">
                                 <tr>
                                     {% for cname in dfs[6].columns %}
-                                    <th>{{ cname }}</th>
+                                    <th style="white-space: nowrap; font-size: 1em; text-align: center; padding: 8px;">{{ cname }}</th>
                                     {% endfor %}
                                 </tr>
                             </thead>

@@ -73,7 +73,5 @@ def index():
         data_values_list.append(data_values)
         
     
-    print(data_values_list)
-
 
     return render_template('index.html', map_html=map_html, total_gu=total_gu, data_values_list=data_values_list, total_col=total_col)
