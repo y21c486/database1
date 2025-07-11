@@ -33,15 +33,15 @@ def index():
     m = folium.Map(location=[37.566764, 126.978266], zoom_start=11)
 
     folium.Choropleth(
-    geo_data=seoul_geo,
-    name="seoul_gu",
-    data=total,
-    columns=["자치구", "자치구_정규화_총합계"],
-    key_on="properties.name",
-    fill_color="RdPu",
-    fill_opacity=0.7,
-    line_opacity=0.2,
-    legend_name="parenting",
+        geo_data=seoul_geo,
+        name="seoul_gu",
+        data=total,
+        columns=["자치구", "자치구_정규화_총합계"],
+        key_on="properties.name",
+        fill_color="RdPu",
+        fill_opacity=0.7,
+        line_opacity=0.2,
+        legend_name="parenting",
     ).add_to(m)
 
     for row in gu_location.values:
@@ -60,6 +60,8 @@ def index():
 
 
     total_gu = total['자치구'].tolist()
+    print("--------------------------->", total_gu)
+    
     total_col = total.columns[1:7].str.replace("_정규화_총합계","").tolist()
     total_dict_list = total.iloc[:, 0:7].to_dict(orient='records')
 
