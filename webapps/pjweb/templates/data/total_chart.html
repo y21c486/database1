@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title_block %}
+<title>토탈 그래프</title>
+{% endblock %}
+
+{% block content %}
+
+<div class="col-md-12 col-12">
+      <div class="card h-100">
+        <div class="card-header d-flex justify-content-between align-items-center">
+
+          <!-- 안전 상단 이름 스타일 -->
+          <style>
+          .safety-tag {
+              display: inline-block;
+              background-color: #495057;  /* 하늘색 배경 */
+              color: white;               /* 흰색 글씨 */
+              border-radius: 10px;
+              padding: 6px 12px;
+              font-weight: bold;
+              font-size: 25px;
+              border: 5px solid #C;
+          }
+          </style> 
+          <div class="row">
+            <div class="col-xl-12">
+              <span class="safety-tag">토탈부분 자치구별 특성</span> <br><br>
+            </div>
+          </div><!-- 안전 상단 이름 스타일 종료-->
+
+          
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="guDropdownBtn" data-bs-toggle="dropdown" aria-expanded="false">
+              {{ selected_gu if selected_gu else "자치구 선택" }}
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="guDropdownBtn"
+            style="max-height: 200px; overflow-y: auto;">
+            {% for row in total_gu %}
+            <li>
+              <a class="dropdown-item" href="{{ url_for('total.total_chart', gu=row) }}">
+                {{ row }}
+              </a>
+            </li>
+            {% endfor %}
+            </ul>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="chart"></div>
+        </div>
+      </div>
+</div>
+
+{% endblock %}
+
+{% block js_block %}
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script>
+    var options = {
+          series: [{
+          name: {{ selected_gu | tojson }},
+          data: {{ data_values | tojson }},
+        }],
+          chart: {
+          height: 700,
+          type: 'radar',
+        },
+        colors: ['#808080'],
+        {# title: {
+          text: {{ selected_gu | tojson }}
+        }, #}
+        yaxis: {
+          min: 100,
+          max: 500,  
+          tickAmount: 5
+        },
+        xaxis: {
+          categories: {{ total_col | tojson }},
+          labels: {
+                style: {
+                    colors: Array({{ total_col | length }}).fill('#000000'), 
+                    fontSize: '16px',  
+                    fontWeight: 700    
+                }
+            }
+        }
+        };
+
+
+        var chart = new ApexCharts(document.querySelector("#chart"), options);
+        chart.render();
+</script>
+{% endblock %}

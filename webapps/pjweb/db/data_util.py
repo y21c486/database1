@@ -1,5 +1,158 @@
 import pymysql
 
+# 도헌 select 급해서 맨위에 올렸습니다. 욕해도 괜찮습니다.
+
+def select_transportation():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="192.168.0.158", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from transportation order by Transportation_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+def select_transportion():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="192.168.0.158", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from transportation order by Transportation_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+def select_bicycle():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="192.168.0.158", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from bicycle order by bicycle_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+def select_bus():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="192.168.0.158", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from bus order by bus_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+def select_metro():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="192.168.0.158", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from metro order by metro_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+def select_traffic():
+    rows = None
+    cursor = None
+    conn = None
+    try:
+        conn = pymysql.connect(host="192.168.0.158", 
+                               database='database1', 
+                               user='project1', 
+                               password='project1')
+        
+        cursor = conn.cursor()
+
+        sql = "select * from traffic order by traffic_rank"
+        cursor.execute(sql)
+        rows = cursor.fetchall()
+    except Exception as e:
+        print('데이터 조회 실패', e)
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
+
+    return rows
+
+
 def select_total():
     rows = None
     cursor = None
@@ -492,4 +645,5 @@ def select_academies():
             conn.close()
 
     return rows
+
 
