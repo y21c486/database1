@@ -41,7 +41,7 @@ def transportation_chart():
     safety_chart_df = pd.read_csv(file_path)
 
     safety_gu = safety_chart_df['자치구'].tolist()
-    safety_col = safety_chart_df.columns[1:5].str.split().tolist()
+    safety_col = safety_chart_df.columns[1:5].str.replace("정규화_", "").tolist()
     safety_dict_list = safety_chart_df.iloc[:, 0:5].to_dict(orient='records')
 
     selected_gu = request.args.get('gu', '강남구')
@@ -70,12 +70,12 @@ def transportation_graph():
 
     bp_path = data_lim_bp.root_path
     root_path = Path(bp_path).parent
-    file_path = os.path.join(root_path, 'data_files', 'Transportation_nor.csv')
+    file_path = os.path.join(root_path, 'templates/data_files', 'Transportation_nor.csv')
     culture_bar_df = pd.read_csv(file_path)
 
     culture_gu = culture_bar_df['자치구'].tolist()
     culture_mask = culture_bar_df['자치구'] == culture_gu
-    culture_data = (culture_bar_df[culture_mask]['문화_정규화_총합계'] * 10).tolist()
+    culture_data = (culture_bar_df[culture_mask]['전체합계'] * 10).tolist()
     
 
     return render_template('data/transportation_graph.html', culture_gu=culture_gu, culture_data=culture_data)
@@ -106,7 +106,7 @@ def livability_chart():
     safety_chart_df = pd.read_csv(file_path)
 
     safety_gu = safety_chart_df['자치구'].tolist()
-    safety_col = safety_chart_df.columns[1:7].str.split().tolist()
+    safety_col = safety_chart_df.columns[1:7].str.replace("정규화_","").tolist()
     safety_dict_list = safety_chart_df.iloc[:, 0:7].to_dict(orient='records')
 
     selected_gu = request.args.get('gu', '강남구')
