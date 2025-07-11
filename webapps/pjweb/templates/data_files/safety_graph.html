@@ -31,7 +31,9 @@
         </div><!-- 안전 상단 이름 스타일 종료-->
 
         <p class="mb-4">
-              <span class="fw-bold">{{map_html|safe}}</span>
+          <div style="max-width: 800px; height: 500px; margin: 0 auto;">
+            {{ map_html | safe }}
+          </div>
         </p>
 
         <div id="totalRevenueChart" class="px-2"></div>

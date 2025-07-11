@@ -37,10 +37,10 @@ def total_chart():
     total_chart_df = pd.read_csv(file_path)
 
     total_gu = total_chart_df['자치구'].tolist()
-    total_col = total_chart_df.columns[1:7].str.replace("정규화_","").tolist()
+    total_col = total_chart_df.columns[1:7].str.replace("_정규화_총합계","").tolist()
     total_dict_list = total_chart_df.iloc[:, 0:7].to_dict(orient='records')
 
-    selected_gu = request.args.get('gu', '종로구')
+    selected_gu = request.args.get('gu', '강남구')
 
     total_list = None
     for row in total_dict_list:

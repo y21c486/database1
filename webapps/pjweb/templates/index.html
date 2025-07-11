@@ -35,11 +35,11 @@
       <div class="d-flex align-items-center flex-wrap gap-2">
         <h5 class="mb-0 me-3">Category</h5>
         <div class="d-flex flex-wrap gap-2">
-          <button type="button" class="btn btn-outline-primary" onclick="location.href='{{ url_for('data.health_bar_chart') }}'">Health</button>
+          <button type="button" class="btn btn-outline-primary" onclick="location.href='{{ url_for('data.health_bar_chart') }}'">MedService</button>
           <button type="button" class="btn btn-outline-secondary" onclick="location.href='{{ url_for('data.culture_bar_chart') }}'">Culture</button>
           <button type="button" class="btn btn-outline-success"onclick="location.href='{{ url_for('data_lim.transportation_graph') }}'">Transportation</button>
           <button type="button" class="btn btn-outline-danger"onclick="location.href='{{ url_for('data_lim.livability_graph') }}'">Livability</button>
-          <button type="button" class="btn btn-outline-warning" onclick="location.href='{{ url_for('stzoo.education_from_db') }}'">Education</button>
+          <button type="button" class="btn btn-outline-warning" onclick="location.href='{{ url_for('stzoo.education_bar_chart') }}'">Education</button>
           <button type="button" class="btn btn-outline-info" onclick="location.href='{{ url_for('data_leo.safety_graph') }}'">Safety</button>
           <button type="button" class="btn btn-outline-dark" onclick="location.href='{{ url_for('total.total_bar_chart') }}'">Total</button>
         </div>
