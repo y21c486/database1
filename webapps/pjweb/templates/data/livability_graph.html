@@ -6,11 +6,34 @@
 
 {% block content %}
 
+<div class="row">
+  <div class="col-lg-12 mb-4 order-0">
+    <div class="card">
+      <div class="d-flex align-items-end row">
+        <div class="col-sm-12">
+          
+           <div style="width: 850px; height: 350px; margin: auto;"> <!--지도 스타일-->
+            <p class="mb-4">
+              <span class="fw-bold">{{map_html|safe}}</span>
+            </p>
+            </div>
+
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  </div>
+</div>
+<!-- ********************************************************************** -->
 <!-- Total Revenue -->
 <div class="col-12 col-lg-12 order-2 order-md-3 order-lg-2 mb-4">
-    <div class="card">
+  <div class="card">
     <div class="row row-bordered g-0">
-        <div class="col-md-12">
+      <div class="col-md-12">
         <!-- 생활 상단 이름 스타일 -->
         <style>
         .safety-tag {
@@ -25,17 +48,17 @@
         }
         </style> 
         <div class="row">
-        <div class="col-xl-12"><br>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="safety-tag"> 생활부분 전체순위  </span> <br><br>
-        </div>
+          <div class="col-xl-12"><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="safety-tag"> 생활부분 전체순위  </span> <br><br>
+          </div>
         </div><!-- 생활 상단 이름 스타일 종료-->
         <div id="totalRevenueChart" class="px-2"></div>
-        </div>
-        
-        </div>
+      </div>
     </div>
-    </div>
-</div>
+
+
+<!-- ********************************************************************** -->
+
 <!--/ Total Revenue -->
 
 
@@ -314,6 +337,67 @@ const totalRevenueChartEl = document.querySelector('#totalRevenueChart'),
     const totalRevenueChart = new ApexCharts(totalRevenueChartEl, totalRevenueChartOptions);
     totalRevenueChart.render();
   }
+
+  //////////////////////////////////////////////////////
+
+  var options = {
+      series: [{
+      name: {{ total_gu[0]|tojson }},
+      data: {{ data_values_list[0]|tojson }},
+        }, {
+      name: {{ total_gu[1]|tojson }},
+      data: {{ data_values_list[1]|tojson }},
+    }, {
+      name: {{ total_gu[2]|tojson }},
+      data: {{ data_values_list[2]|tojson }},
+    }],
+    chart: {
+      height: 400,
+        type: 'radar',
+          dropShadow: {
+        enabled: true,
+          blur: 1,
+            left: 1,
+              top: 1
+      }
+    },
+    // title: {
+    //   text: 'chart'
+    // },
+    stroke: {
+      width: 2
+    },
+    fill: {
+      opacity: 0.1
+    },
+    markers: {
+      size: 0
+    },
+    yaxis: {
+      min: 100,
+        max : 500,
+          tickAmount : 5
+    },
+    xaxis: {
+      categories: {{ total_col|tojson }},
+      labels: {
+        style: {
+          colors: Array({{ total_col | length }}).fill('#000000'),     // 검정색
+          fontSize: '16px',      // 글자 크기
+          fontWeight: 700        // bold 굵기
+        }
+      }
+    },
+    legend: {
+        labels: {
+          colors: '#000000',
+          useSeriesColors: false
+        }
+    }
+  };
+
+    var chart = new ApexCharts(document.querySelector("#chart"), options);
+    chart.render();
 })();
 </script>
 
