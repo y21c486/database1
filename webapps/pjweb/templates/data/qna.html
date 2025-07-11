@@ -38,9 +38,32 @@
 </style>
 
 
+
+
 <div class="row">
     <div class="col-xl-12">
-        <h6 class="text-muted">QnA</h6>
+
+
+        <!-- 상단 이름 스타일 -->
+        <style>
+        .safety-tag {
+            display: inline-block;
+            background-color: #D7C7FF;  /* 하늘색 배경 */
+            color: white;               /* 흰색 글씨 */
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-weight: bold;
+            font-size: 25px;
+            border: 5px solid #D7C7FF;
+        }
+        </style> 
+        <div class="row">
+        <div class="col-xl-12">
+            <span class="safety-tag"> QnA </span> <br><br>
+        </div>
+        </div><!-- 상단 이름 스타일 종료-->
+
+        
         <div class="nav-align-top mb-4">
             <ul class="nav nav-tabs" role="tablist">
                 <li class="nav-item">
@@ -75,7 +98,7 @@
                 <div class="tab-pane fade show active" id="navs-top-health" role="tabpanel">
 
                     <div class="accordion mt-3" id="accordionExample">
-                        <div class="card accordion-item active">
+                        <div class="card accordion-item">
                             <h2 class="accordion-header" id="headingOne">
                             <button
                                 class="accordion-button btn-blue"
@@ -83,22 +106,23 @@
                                 class="accordion-button"
                                 data-bs-toggle="collapse"
                                 data-bs-target="#accordionOne"
-                                aria-expanded="true"
+                                aria-expanded="false"
                                 aria-controls="accordionOne"
                             >
-                                육아하기좋은 자치구로 이사할수 있을까?
+                                육아하기좋은 자치구의 결과는 이미 인기가 좋을까?
                             </button>
                             </h2>
 
                             <div
                             id="accordionOne"
-                            class="accordion-collapse collapse show"
+                            class="accordion-collapse collapse"
                             data-bs-parent="#accordionExample"
                             >
                             <div class="accordion-body">
-                                Lemon drops chocolate cake gummies carrot cake chupa chups muffin topping. Sesame snaps icing
-                                marzipan gummi bears macaroon dragée danish caramels powder. Bear claw dragée pastry topping
-                                soufflé. Wafer gummi bears marshmallow pastry pie.
+                                <div style="margin-top: 4px;"></div>
+                                <span style="font-size: 1.5em; font-weight: bold; color: royalblue;">YES!</span><br>
+                                인구분포도와 비교하였을때 육아하기 좋은 자치구일수록 많은 인구가 살고있는것으로 확인되었습니다 (r = 0.7447 , p = 0.0000196).<br>
+                                분석지표들이 육아뿐만아니라 생활하기에 편리한 곳으로 판단될 지표들이 있기에 육아를 하는 인구외에도 인기가 높을것으로 판단됩니다.<br>
                             </div>
                             </div>
                         </div>
@@ -113,7 +137,7 @@
                                 aria-expanded="false"
                                 aria-controls="accordionTwo"
                             >
-                                육아하기좋은 자치구 결과와 생활환경 만족도와 일치할까?
+                                육아하기 좋은 자치구로 이사할수 있을까?
                             </button>
                             </h2>
                             <div
@@ -123,7 +147,11 @@
                             data-bs-parent="#accordionExample"
                             >
                             <div class="accordion-body">
-                                pearsonr 분석으로 상관관계를 확인해본 결과 유의하지 않았으며, 이는 시민들이 공공시설의 양보다 체감 만족도에 더 영향을 받는다는 것으로 보입니다.
+                                <div style="margin-top: 4px;"></div>
+                                <span style="font-size: 1.5em; font-weight: bold; color: royalblue;">YES!</span><br>
+                                자금이 충분하다면 가능!<br>
+                                육아하기 좋은 자치구 순위와 아파트매매 금액 순위와 유의한 상관관계 (r = 0.462. p = 0.02)가 확인되었습니다.<br>
+                                1위 강남구, 2위 송파구, 3위 서초구
                             </div>
                             </div>
                         </div>
@@ -138,7 +166,7 @@
                                 aria-expanded="false"
                                 aria-controls="accordionThree"
                             >
-                                행복지수와는 일치할까?
+                                육아하기좋은 자치구 결과와 생활환경 만족도와 일치할까?
                             </button>
                             </h2>
                             <div
@@ -148,8 +176,9 @@
                             data-bs-parent="#accordionExample"
                             >
                             <div class="accordion-body">
-                                전체적인 결과는 상관관계는 없었지만, 지역안전등급(교통사고, 화재, 범죄, 생활안전, 자살, 감염병 등급), 어린이교통사교 발생과 행복지수의 자치구와 유사한 결과가 확인되었다. 
-                                이는 안전한 자치구에서 행복지수(건강, 재정, 친지친구관계, 가정, 사회생활)를 높게 느끼는 것으로 확인되었습니다
+                                <div style="margin-top: 4px;"></div>
+                                <span style="font-size: 1.5em; font-weight: bold; color: crimson;">NO!</span><br>
+                                pearsonr 분석으로 상관관계를 확인해본 결과 유의하지 않았으며(r = 0.23, p = 0.27), 이는 시민들이 공공시설의 양보다 체감 만족도에 더 영향을 받는다는 것으로 보입니다.
                             </div>
                             </div>
                         </div>
@@ -164,7 +193,7 @@
                                 aria-expanded="false"
                                 aria-controls="accordionFour"
                             >
-                                어린이교통사고가 많은 자치구는 CCTV가 많을까?
+                                행복지수와는 일치할까?
                             </button>
                             </h2>
                             <div
@@ -174,7 +203,10 @@
                             data-bs-parent="#accordionExample"
                             >
                             <div class="accordion-body">
-                                교통사고 
+                                <div style="margin-top: 4px;"></div>
+                                <span style="font-size: 1.5em; font-weight: bold; color: crimson;">NO!</span><br>
+                                전체적인 결과는 상관관계는 없었지만, <strong>지역안전등급(교통사고, 화재, 범죄, 생활안전, 자살, 감염병 등급) (r = 0.506, p = 0.0098), 어린이교통사고 발생과(r = 0.479, p = 0.0153) 행복지수의 자치구와 유사한 결과가 확인되었습니다.<br> 
+                                이는 안전한 자치구에서 행복지수(건강, 재정, 친지친구관계, 가정, 사회생활)를 높게 느끼는 것으로 확인되었습니다.</strong>
                             </div>
                             </div>
                         </div>
@@ -189,7 +221,7 @@
                                 aria-expanded="false"
                                 aria-controls="accordionFive"
                             >
-                                시외통근자가 많은 자치구는 교통 전체순위가 높을까?
+                                어린이교통사고가 많은 자치구는 CCTV가 많을까?
                             </button>
                             </h2>
                             <div
@@ -199,7 +231,9 @@
                             data-bs-parent="#accordionExample"
                             >
                             <div class="accordion-body">
-                                교통사고 
+                                <div style="margin-top: 4px;"></div>
+                                <span style="font-size: 1.5em; font-weight: bold; color: crimson;">NO!</span><br>
+                                CCTV수는 어린이 교통사고수와는 상관관계가 없고(r = -0.24, p = 0.26), <strong>범죄발생수와 관련이(r = 0.5, p = 0.012) 있었습니다.</strong> 
                             </div>
                             </div>
                         </div>
@@ -214,7 +248,7 @@
                                 aria-expanded="false"
                                 aria-controls="accordionSix"
                             >
-                                학생수가(초등학교이하) 많은 자치구는 방과후시설이 많을까?
+                                거주지외통근자가 많은 자치구는 교통 전체순위가 높을까?
                             </button>
                             </h2>
                             <div
@@ -224,7 +258,9 @@
                             data-bs-parent="#accordionExample"
                             >
                             <div class="accordion-body">
-                                교통사고 
+                                <div style="margin-top: 4px;"></div>
+                                <span style="font-size: 1.5em; font-weight: bold; color: royalblue;">YES!</span><br>
+                                본인이 살고있는 자치구를 벗어나 통근하는 사람이 많을수록 교통분야의 높은 순위의 관계가 확인(r = 0.6, p = 0.002)되어, 꼭 육아하기 가장좋은 자치구를 선택하기 보다는 가정에서 육아시 가장 중요시하는 분야를 선택해서 자치구를 선택하는 방법도 제안할수 있을듯 합니다.
                             </div>
                             </div>
                         </div>
@@ -239,7 +275,7 @@
                                 aria-expanded="false"
                                 aria-controls="accordionSeven"
                             >
-                                재정력이 좋은 자치구에는 공공시설수가 많을까?
+                                초등학교이하 인구가 많은 자치구는 방과후시설이 많을까?
                             </button>
                             </h2>
                             <div
@@ -249,7 +285,10 @@
                             data-bs-parent="#accordionExample"
                             >
                             <div class="accordion-body">
-                                교통사고 
+                                <div style="margin-top: 4px;"></div>
+                                <span style="font-size: 1.5em; font-weight: bold; color: crimson;">NO!</span><br>
+                                방과후 시설은 수요자 대비 비례하지는 않았습니다(r = 0.45, p = 0.339).<br>
+                                때문에 맞벌이 부모의 경우라면 방과후 시설이 많은 자치구를 선택하는 방안을 추천합니다. 
                             </div>
                             </div>
                         </div>
@@ -264,7 +303,7 @@
                                 aria-expanded="false"
                                 aria-controls="accordionEight"
                             >
-                                초등학생이하 인구가 많은 자치구는 소아청소년과가 확보되어있을까?
+                                재정력이 좋은 자치구에는 공공시설수(경기장, 공연장)가 많을까?
                             </button>
                             </h2>
                             <div
@@ -274,7 +313,9 @@
                             data-bs-parent="#accordionExample"
                             >
                             <div class="accordion-body">
-                                교통사고 
+                                <div style="margin-top: 4px;"></div>
+                                <span style="font-size: 1.5em; font-weight: bold; color: crimson;">NO!</span><br>
+                                재정력이 좋을수록 공공시설수를 많이 운영하여 아이들의 여가활동이 많을까 확인해보았지만 상관관계는 없었습니다 (r = 0.278, p = 0.178).
                             </div>
                             </div>
                         </div>
@@ -289,7 +330,7 @@
                                 aria-expanded="false"
                                 aria-controls="accordionNine"
                             >
-                                출산율이 높은 자치구에는 산부인과수도 많을까?
+                                초등학생이하 인구가 많은 자치구는 소아청소년과가 확보되어있을까?
                             </button>
                             </h2>
                             <div
@@ -299,7 +340,10 @@
                             data-bs-parent="#accordionExample"
                             >
                             <div class="accordion-body">
-                                교통사고 
+                                <div style="margin-top: 4px;"></div>
+                                <span style="font-size: 1.5em; font-weight: bold; color: royalblue;">YES!</span><br>
+                                아이키우며 병원 다니기 편한 지역은 매우 중요한 조건이 되었는데, 다행이 아이들이 많은 자치구일수록 소아청소년과의 수도 비례한다고 합니다. (r = 0.834, p = 0.001).
+                                나라의 정책으로 전문의 확보만 해결되면 될 것 같습니다. 
                             </div>
                             </div>
                         </div>
@@ -314,7 +358,7 @@
                                 aria-expanded="false"
                                 aria-controls="accordionTen"
                             >
-                                아이들이 많이 태어난 자치구는 어린이집이 많을까?
+                                출산율이 높은 자치구에는 산부인과수도 많을까?
                             </button>
                             </h2>
                             <div
@@ -324,7 +368,10 @@
                             data-bs-parent="#accordionExample"
                             >
                             <div class="accordion-body">
-                                교통사고 
+                                <div style="margin-top: 4px;"></div>
+                                <span style="font-size: 1.5em; font-weight: bold; color: crimson;">NO!</span><br>
+                                신혼부부 또는 둘째를 계획하는 가정을 위해 출산율과 산부인과수의 비례관계를 확인해보았는데, 관련이 없었습니다(r = 0.03, p = 0.87).<br>
+                                산부인과의 개설은 더 중요한 변수가 작용하는듯 합니다.
                             </div>
                             </div>
                         </div>
@@ -339,7 +386,7 @@
                                 aria-expanded="false"
                                 aria-controls="accordionEleven"
                             >
-                                인구가 많은 자치구일수록 더 살기 좋을까?
+                                아이들이 많이 태어난 자치구는 어린이집이 많을까?
                             </button>
                             </h2>
                             <div
@@ -349,7 +396,11 @@
                             data-bs-parent="#accordionExample"
                             >
                             <div class="accordion-body">
-                                교통사고 
+                                <div style="margin-top: 4px;"></div>
+                                <span style="font-size: 1.5em; font-weight: bold; color: royalblue;">YES!</span><br>
+                                유아휴직 직후 아이들을 맡기기 위해 임신 직후부터 어린이집 대기를 한다는 대한민국!<br>
+                                다행이 출산율이 높은 자치구는 어린이집이 많다고 합니다(r = 0.45, p = 0.024).<br>
+                                현 문제점은 어린이집의 수가 아닌 선호하는 어린이집의 수의 부족인듯 합니다.
                             </div>
                             </div>
                         </div>
@@ -440,15 +491,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
             </div>
             
            
@@ -457,8 +499,6 @@
     </div>
 
 </div>
-
-
 
 
 {% endblock %}

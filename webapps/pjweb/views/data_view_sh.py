@@ -7,6 +7,8 @@ from pathlib import Path
 import math
 
 import pandas as pd
+import json
+import folium
 
 from ..db import data_util
 
@@ -117,33 +119,116 @@ def culture_chart():
 @data_bp.route("health-bar-chart", methods=['GET'])
 def health_bar_chart():
 
-    bp_path = data_bp.root_path
-    root_path = Path(bp_path).parent
-    file_path = os.path.join(root_path, 'data_files', 'health_nor.csv')
-    health_bar_df = pd.read_csv(file_path)
+    bp_path1 = data_bp.root_path
+    root_path1 = Path(bp_path1).parent
+    file_path1 = os.path.join(root_path1, 'data_files', 'gu-location.csv')
+    gu_location = pd.read_csv(file_path1)
+
+
+    bp_path2 = data_bp.root_path
+    root_path2 = Path(bp_path2).parent
+    file_path2 = os.path.join(root_path2, 'data_files', 'seoul_municipalities_geo.json')
+    with open(file_path2, 'rt', encoding='utf-8') as f:
+        seoul_geo = json.load(f)
+
+    
+    bp_path3 = data_bp.root_path
+    root_path3 = Path(bp_path3).parent
+    file_path3 = os.path.join(root_path3, 'data_files', 'health_nor.csv')
+    health_bar_df = pd.read_csv(file_path3)
+
+    m = folium.Map(location=[37.566764, 126.978266], zoom_start=11, tiles="CartoDB positron")
+
+    folium.Choropleth(
+    geo_data=seoul_geo,
+    name="seoul_gu",
+    data=health_bar_df,
+    columns=["자치구", "보건_정규화_총합계"],
+    key_on="properties.name",
+    fill_color="Purples",
+    fill_opacity=0.7,
+    line_opacity=0.2,
+    legend_name="parenting",
+    ).add_to(m)
+
+    for row in gu_location.values:
+        mask = health_bar_df['자치구'] == row[0]
+        total_count = health_bar_df[mask]['보건_정규화_총합계'].values[0]
+        total_count = round(total_count, 2)
+        html = f"""<h4 style='color:blue'>{row[0]}<br> 점수 : {total_count}</h4>"""
+        popup = folium.Popup(html, max_width=30)
+        folium.Marker([row[1], row[2]], popup=popup).add_to(m)
+
+    folium.LayerControl().add_to(m)
+
+    map_html = m._repr_html_()
+
+
 
     health_gu = health_bar_df['자치구'].tolist()
     health_mask = health_bar_df['자치구'] == health_gu
     health_data = (health_bar_df[health_mask]['보건_정규화_총합계'] * 10).tolist()
     
 
-    return render_template('data/health_bar_chart.html', health_gu=health_gu, health_data=health_data)
+    return render_template('data/health_bar_chart.html', map_html=map_html, health_gu=health_gu, health_data=health_data)
 
 
 @data_bp.route("culture-bar-chart", methods=['GET'])
 def culture_bar_chart():
 
-    bp_path = data_bp.root_path
-    root_path = Path(bp_path).parent
-    file_path = os.path.join(root_path, 'data_files', 'culture_nor.csv')
-    culture_bar_df = pd.read_csv(file_path)
+    bp_path1 = data_bp.root_path
+    root_path1 = Path(bp_path1).parent
+    file_path1 = os.path.join(root_path1, 'data_files', 'gu-location.csv')
+    gu_location = pd.read_csv(file_path1)
+
+
+    bp_path2 = data_bp.root_path
+    root_path2 = Path(bp_path2).parent
+    file_path2 = os.path.join(root_path2, 'data_files', 'seoul_municipalities_geo.json')
+    with open(file_path2, 'rt', encoding='utf-8') as f:
+        seoul_geo = json.load(f)
+
+
+    bp_path3 = data_bp.root_path
+    root_path3 = Path(bp_path3).parent
+    file_path3 = os.path.join(root_path3, 'data_files', 'culture_nor.csv')
+    culture_bar_df = pd.read_csv(file_path3)
+
+
+
+    m = folium.Map(location=[37.566764, 126.978266], zoom_start=11, tiles="CartoDB positron")
+
+    folium.Choropleth(
+    geo_data=seoul_geo,
+    name="seoul_gu",
+    data=culture_bar_df,
+    columns=["자치구", "문화_정규화_총합계"],
+    key_on="properties.name",
+    fill_color="PuBuGn",
+    fill_opacity=0.7,
+    line_opacity=0.3,
+    legend_name="parenting",
+    ).add_to(m)
+
+    for row in gu_location.values:
+        mask = culture_bar_df['자치구'] == row[0]
+        total_count = culture_bar_df[mask]['문화_정규화_총합계'].values[0]
+        total_count = round(total_count, 2)
+        html = f"""<h4 style='color:blue'>{row[0]}<br> 점수 : {total_count}</h4>"""
+        popup = folium.Popup(html, max_width=30)
+        folium.Marker([row[1], row[2]], popup=popup).add_to(m)
+
+    folium.LayerControl().add_to(m)
+
+    map_html = m._repr_html_()
+
 
     culture_gu = culture_bar_df['자치구'].tolist()
     culture_mask = culture_bar_df['자치구'] == culture_gu
     culture_data = (culture_bar_df[culture_mask]['문화_정규화_총합계'] * 10).tolist()
     
 
-    return render_template('data/culture_bar_chart.html', culture_gu=culture_gu, culture_data=culture_data)
+    return render_template('data/culture_bar_chart.html', map_html=map_html, culture_gu=culture_gu, culture_data=culture_data)
 
 
 @data_bp.route("QnA", methods=['GET'])
@@ -162,3 +247,4 @@ def qna():
     dfs=[birth_rate_df, pop_df, sat_df]
 
     return render_template('data/qna.html', dfs=dfs)
+

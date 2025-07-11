@@ -30,18 +30,18 @@ def index():
     file_path3 = os.path.join(root_path3, 'data_files', 'total_nor.csv')
     total = pd.read_csv(file_path3)
 
-    m = folium.Map(location=[37.566764, 126.978266], zoom_start=11)
+    m = folium.Map(location=[37.566764, 126.978266], zoom_start=11, tiles="CartoDB positron")
 
     folium.Choropleth(
-    geo_data=seoul_geo,
-    name="seoul_gu",
-    data=total,
-    columns=["자치구", "자치구_정규화_총합계"],
-    key_on="properties.name",
-    fill_color="RdPu",
-    fill_opacity=0.7,
-    line_opacity=0.2,
-    legend_name="parenting",
+        geo_data=seoul_geo,
+        name="seoul_gu",
+        data=total,
+        columns=["자치구", "자치구_정규화_총합계"],
+        key_on="properties.name",
+        fill_color="RdPu",
+        fill_opacity=0.7,
+        line_opacity=0.2,
+        legend_name="parenting",
     ).add_to(m)
 
     for row in gu_location.values:
@@ -60,6 +60,8 @@ def index():
 
 
     total_gu = total['자치구'].tolist()
+    print("--------------------------->", total_gu)
+    
     total_col = total.columns[1:7].str.replace("_정규화_총합계","").tolist()
     total_dict_list = total.iloc[:, 0:7].to_dict(orient='records')
 
@@ -73,7 +75,5 @@ def index():
         data_values_list.append(data_values)
         
     
-    print(data_values_list)
-
 
     return render_template('index.html', map_html=map_html, total_gu=total_gu, data_values_list=data_values_list, total_col=total_col)
