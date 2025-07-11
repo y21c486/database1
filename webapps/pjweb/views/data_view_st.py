@@ -106,7 +106,7 @@ def education_bar_chart():
     file_path3 = os.path.join(root_path3, 'data_files', 'education_nor.csv')
     total = pd.read_csv(file_path3)
 
-    m = folium.Map(location=[37.515773, 126.907423], zoom_start=11,tiles='CartoDB positron')
+    m = folium.Map(location=[37.566764, 126.978266], zoom_start=11,tiles='CartoDB positron')
 
     folium.Choropleth(
     geo_data=seoul_geo,
@@ -114,7 +114,7 @@ def education_bar_chart():
     data=total,
     columns=["자치구", "종합점수"],
     key_on="properties.name",
-    fill_color="Oranges",
+    fill_color="YlOrBr",
     fill_opacity=0.7,
     line_opacity=0.2,
     legend_name="parenting",

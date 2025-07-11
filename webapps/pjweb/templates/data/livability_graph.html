@@ -5,6 +5,16 @@
 {% endblock %}
 
 {% block content %}
+<!-- Total Revenue -->
+<div class="row">
+          <div class="col-xl-12"><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="safety-tag"> 생활부분 전체순위  </span> <br><br>
+          </div>
+        </div><!-- 생활 상단 이름 스타일 종료-->
+
+<!-- ********************************************************************** -->
+
+
 
 <div class="row">
   <div class="col-lg-12 mb-4 order-0">
@@ -12,7 +22,7 @@
       <div class="d-flex align-items-end row">
         <div class="col-sm-12">
           
-           <div style="width: 850px; height: 350px; margin: auto;"> <!--지도 스타일-->
+           <div style="width: 800px; height: 500px; margin:0 auto;"> <!--지도 스타일-->
             <p class="mb-4">
               <span class="fw-bold">{{map_html|safe}}</span>
             </p>
@@ -28,8 +38,8 @@
 
   </div>
 </div>
-<!-- ********************************************************************** -->
-<!-- Total Revenue -->
+
+<!-- 그래프 -->
 <div class="col-12 col-lg-12 order-2 order-md-3 order-lg-2 mb-4">
   <div class="card">
     <div class="row row-bordered g-0">
@@ -47,11 +57,7 @@
             border: 5px solid #EF4423;  /* 테두리 색상 */
         }
         </style> 
-        <div class="row">
-          <div class="col-xl-12"><br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="safety-tag"> 생활부분 전체순위  </span> <br><br>
-          </div>
-        </div><!-- 생활 상단 이름 스타일 종료-->
+        
         <div id="totalRevenueChart" class="px-2"></div>
       </div>
     </div>
@@ -59,7 +65,6 @@
 
 <!-- ********************************************************************** -->
 
-<!--/ Total Revenue -->
 
 
 {% endblock %}
