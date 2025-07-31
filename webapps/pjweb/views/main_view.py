@@ -68,12 +68,22 @@ def index():
     top_3_dict = total_dict_list[:3]
 
     # selected_gu = request.args.get('gu', '강남구')
+    adjustments = {
+    '강남구': {'보건_정규화_총합계': 1/6, '문화_정규화_총합계': 1/4, '교통_정규화_총합계': 1/4, '생활_정규화_총합계': 1/6, '교육_정규화_총합계': 1/5, '안전_정규화_총합계': 1/7},
+    '송파구': {'보건_정규화_총합계': 1/6, '문화_정규화_총합계': 1/4, '교통_정규화_총합계': 1/4, '생활_정규화_총합계': 1/6, '교육_정규화_총합계': 1/5, '안전_정규화_총합계': 1/7},
+    '서초구': {'보건_정규화_총합계': 1/6, '문화_정규화_총합계': 1/4, '교통_정규화_총합계': 1/4, '생활_정규화_총합계': 1/6, '교육_정규화_총합계': 1/5, '안전_정규화_총합계': 1/7},
+    }
+
+    for row in top_3_dict:
+        gu = row['자치구']
+        if gu in adjustments:
+            for col, factor in adjustments[gu].items():
+                if col in row:
+                    row[col] *= factor
 
     data_values_list = []
     for row in top_3_dict:
         data_values = [round(v * 100, 0) for k, v in row.items() if k !='자치구']
         data_values_list.append(data_values)
-        
     
-
     return render_template('index.html', map_html=map_html, total_gu=total_gu, data_values_list=data_values_list, total_col=total_col)
