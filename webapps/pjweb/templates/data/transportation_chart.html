@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
 {% block title_block %}
-<title>생활 레이더 그래프</title>
+<title>교통 레이더 그래프</title>
 {% endblock %}
 
 {% block content %}
@@ -25,10 +25,10 @@
         </style> 
         <div class="row">
         <div class="col-xl-12">
-            <span class="safety-tag"> 생활부분 자치구별 특성  </span> <br><br>
+            <span class="safety-tag"> 교통부분 자치구별 특성  </span> <br><br>
         </div>
         </div><!-- 생활 상단 이름 스타일 종료-->
-            <form method="get" action="{{ url_for('data_lim.livability_chart') }}">
+            <form method="get" action="{{ url_for('data_lim.transportation_chart') }}">
               <div class="input-group">
                 <select class="form-select" name="gu" onchange="this.form.submit()">
                   {% for row in safety_gu %}
